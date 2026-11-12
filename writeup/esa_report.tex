@@ -207,7 +207,7 @@ We consider a specific form of the boundary map problem. Take $d=2$, $f=L=\diag(
   \mu\coloneqq\frac{\lambda_1}{\lambda_2}\in(0,1),\qquad \beta\coloneqq\beta_{L,\eps},\qquad
   \beta(x,n)=\bigl(Lx+\eps\Lperp(n),\ \Lperp(n)\bigr),\quad \Lperp(n)=\frac{L^{-1}n}{\|L^{-1}n\|}.
 \]
-We use coordinates $(x_1,x_2,\theta)$ on $\R^2\times\Sph^1$ with $n=(\cos\theta,\sin\theta).$
+We use coordinates $(x_1,x_2,\theta)$ on $\R^2\times\Sph^1$ with $n=(\cos\theta,\sin\theta).$ Note that in the linear case $L^{-T} = L^{-1}$.
 \subsection{Skew-product structure and fixed points}
 For linear $f$ the normal component of $\beta$ does not depend on $x$:
 \[
@@ -224,19 +224,30 @@ $Fix(\beta) = \lbrace p_{\pm}, q_{\pm} \rbrace,$ where
 \]
 \end{proposition}
 \begin{proof}
-$\beta(x,n)=(x,n)$ is equivalent to (II) $\Lperp(n)=n$ and (I) $Lx+\eps n=x$. Equation (II) says that
-$L^{-1}n=\gamma n$ with $\gamma=\|L^{-1}n\|>0$, i.e.\ $n$ is a unit eigenvector of $L$ (eigenvalue $\gamma^{-1}>0$). Since
-$\lambda_1\neq\lambda_2$, we have $\det(L-\gamma^{-1}I)=0$ only for $\gamma^{-1}\in\{\lambda_1,\lambda_2\}$, giving
-$n\in\{\pm e_1,\pm e_2\}$. All four survive because both eigenvalues are positive. Then (I) gives
+Consider the fixed-point equation $\beta(x, n) = (x, n)$. We get two component-wise equations, one of which is independent of $x$:
+\begin{align}
+    Lx + \epsilon n = x, \tag{I} \\ 
+    L_{\perp}(n) = n. \tag{II}
+\end{align}
+Equation II given us an eigenequation $$(L^{-1} - \Vert L^{-1}n\Vert I)n = 0.$$ Let $\gamma = \Vert L^{-1}n \Vert >0$, then 
+\begin{align}
+    L^{-1}n = \gamma n 
+    \iff Ln = \gamma ^{-1}n,
+\end{align}
+from which we find that 
+\begin{align}
+    \text{det}(L - \gamma^{-1}I) = 0 \iff \gamma^{-1} \in \lbrace \lambda_1, \lambda_2\rbrace \implies n \in \lbrace \pm e_1, \pm e_2\rbrace.
+\end{align}
+Plugging these into (I) gives
 $x=\eps(I-L)^{-1}n$, which is well defined since $1\notin\sigma(L)$.
 \end{proof}
 
-The second equation has $d-1$ unknowns and is solved first; the first then determines $x$. This mirrors the triangular
-structure. Geometrically, $p_\pm$ and $q_\pm$ are the points of $\partial A$ where the outward normal is an
+Equation (I) has $d-1$ unknowns and is solved first for $n$; this then determines $x$. Geometrically, $p_\pm$ and $q_\pm$ are the points of $\partial A$ where the outward normal is an
 eigenvector of $L$. Since $\frac{1}{1-\lambda_1}<\frac{1}{1-\lambda_2}$, the attractor is elongated along $e_2$, the
-weakly contracting direction (\cref{fig:bm}(a)).
+weakly contracting directions.
 
-\subsection{Linearisation}
+\subsection{Behaviour at Fixed Points}
+We inspect the local behaviour near the fixed points. 
 By the chain rule applied to~\eqref{eq:factorisation}, in ambient coordinates on $\R^2\times\R^2$ we get
 \begin{equation}\label{eq:jacobian}
 \begin{aligned}
