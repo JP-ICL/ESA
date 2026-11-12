@@ -155,11 +155,12 @@ $n'\cdot dn'=0$, and $Df(x)^Tn'=n/\|Df(x)^{-T}n\|$. On $\Nb$, $\alpha$ vanishes 
 $\partial A$ and hence orthogonal to $n$.
 \end{proof}
 
-The contact property has a symplectic origin. Replace unit normals by unnormalised covectors (costates)
-$p\in\R^d\setminus\{0\}$.
-
 \subsection{Hyperbolicity, invariant manifolds and persistence}
-A fixed point $p$ of a $C^1$ map $T$ is hyperbolic if there are no eigenvalues of the derivative which lie on the unit sphere, formally $\sigma(DT(p))\cap\{|z|=1\}=\emptyset$. The stable and unstable
+Define the set of fixed points of  map T as $$\text{Fix}(T) \triangleq \lbrace x \in X \ \vert \ Tx = x \rbrace.$$ If $T$ is at least $C^1$, then the set of hyperbolic fixed points is given by $$ \text{HypFix}(T) \triangleq \lbrace x \in \text{Fix}(T) \ \vert \ \sigma(DT(x)) \cap \lbrace \vert z\vert=1\rbrace = \emptyset\rbrace \subset \text{Fix}(T).$$ Let $p \in \text{HypFix}(T)$ be a hyperbolic fixed point, then the tangent space decomposes into stable and unstable parts $$T_pX = E^s \oplus E^u$$ 
+
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+ The stable and unstable
 manifold theorem~\cite{KH95} then gives $C^1$ manifolds $W^{s,u}(p)$ with $T_pW^{s,u}=E^{s,u}$. More generally, a compact
 invariant manifold $N$ is \emph{normally hyperbolic} (attracting) if there is a $DT$-invariant splitting
 $T_N M = TN\oplus E^s$ with constants $C>0$ and $0<a<b$ such that, for all $k\ge0$,
@@ -195,28 +196,28 @@ first genuinely nonlinear term compatible with the resonance.
 
 We focus on a particular example to demonstrate when normal-hypoerbolicity fails (but $C^2-$closeness is retained). Quadratic resonance provides such an example.  
 
+\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
+
+
 %=============================================================================
 \section{Preliminary results: the planar diagonal case}\label{sec:results}
 
-In what follows, we take $d=2$, $f=L=\diag(\lambda_1,\lambda_2)$ with $0<\lambda_1<\lambda_2<1$, and we write
+We consider a specific form of the boundary map problem. Take $d=2$, $f=L=\diag(\lambda_1,\lambda_2)$ with $0<\lambda_1<\lambda_2<1$. Write
 \[
   \mu\coloneqq\frac{\lambda_1}{\lambda_2}\in(0,1),\qquad \beta\coloneqq\beta_{L,\eps},\qquad
   \beta(x,n)=\bigl(Lx+\eps\Lperp(n),\ \Lperp(n)\bigr),\quad \Lperp(n)=\frac{L^{-1}n}{\|L^{-1}n\|}.
 \]
-We use coordinates $(x_1,x_2,\theta)$ on $\R^2\times\Sph^1$ with $n=(\cos\theta,\sin\theta)$, and the frame
-$\{\partial_{x_1},\partial_{x_2},\partial_\theta\}$, where $\partial_\theta$ corresponds to $(-\sin\theta,\cos\theta)$.
-
+We use coordinates $(x_1,x_2,\theta)$ on $\R^2\times\Sph^1$ with $n=(\cos\theta,\sin\theta).$
 \subsection{Skew-product structure and fixed points}
 For linear $f$ the normal component of $\beta$ does not depend on $x$:
 \[
   \beta(x,n)=\bigl(\beta_1(x,n),\beta_2(n)\bigr),\qquad \beta_1(x,n)=Lx+\eps\beta_2(n),\qquad \beta_2=\Lperp .
 \]
-So $\beta$ is a \emph{skew product}: the normal dynamics on $\Sph^1$ are autonomous and drive the position dynamics.
-This triangular structure is what makes the linear case solvable. It breaks for nonlinear $f$ because $Df(x)$, and
-hence the normal update, then depends on $x$.
+So $\beta$ is a skew product: the normal dynamics on $\Sph^1$ are autonomous and drive the position dynamics.
+This triangular structure is what makes the linear case solvable. For nonlinear $f$, the position and normal dynamics couple.  
 
-\begin{proposition}[fixed points]\label{prop:fixed}
-$\beta$ has exactly four fixed points:
+\begin{proposition}[fixed points]\label{prop:fps}
+$Fix(\beta) = \lbrace p_{\pm}, q_{\pm} \rbrace,$ where
 \[
   p_\pm=\Bigl(\bigl(\pm\tfrac{\eps}{1-\lambda_1},0\bigr),\ \pm e_1\Bigr),\qquad
   q_\pm=\Bigl(\bigl(0,\pm\tfrac{\eps}{1-\lambda_2}\bigr),\ \pm e_2\Bigr).
