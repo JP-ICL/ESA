@@ -122,7 +122,9 @@ than~$1$. In that case:
 
 \subsection{The boundary map}\label{sec:bm-geometry}
 The boundary map~\eqref{eq:boundary-map} factorises as
-$$\beta_{f,\eps}(x, n) = (\phi_{\eps} \circ P \circ h_f)(x,n);$$ 
+\[\label{eq:decomp}
+\beta_{f,\eps}(x, n) = (\phi_{\eps} \circ P \circ h_f)(x,n); 
+\]
 \[
 \begin{tikzcd}[column sep=large]
   \R^d\times\Sph^{d-1} \arrow[r, "h_f"] \arrow[rrr, bend right=18, "\beta_{f,\eps}"']
@@ -137,8 +139,7 @@ where
     \item $P(x,n)=(x,n/\|n\|)$ is the renormalisation, 
     \item $\phi_\eps(x,n)=(x+\eps n,n)$ encapsulates the bounded noise. 
 \end{itemize}
-Each factor has a geometric meaning, as follows.
-\newline
+Each factor has a geometric interpretation:
 \newline \noindent \emph{Normals transform by $Df^{-T}$.} A normal $n$ to a hypersurface $S$ at $x$ is characterised by what it
 annihilates: $\langle n,u\rangle=0$ for all $u\in T_xS$. Pushing a curve $\gamma\subset S$ with $\gamma(0)=x$,
 $\gamma'(0)=u$ forward gives $(f\circ\gamma)'(0)=Df(x)u\in T_{f(x)}f(S)$. So the new normal $n'$ must satisfy
@@ -272,7 +273,7 @@ weakly contracting directions.
 
 \subsection{Behaviour at Fixed Points}
 We inspect the local behaviour near the fixed points. We look at the linearisation of the boundary map at these points.  
-By the chain rule applied to~\eqref{eq:factorisation}, we get
+By the chain rule applied to~\eqref{eq:decomp}, we get
 \begin{equation}\label{eq:jacobian}
 \begin{aligned}
   J_\beta(x,n)&=J_{\phi_\eps}J_PJ_{h_L}
@@ -283,17 +284,16 @@ By the chain rule applied to~\eqref{eq:factorisation}, we get
 \end{equation}
 where  $ D\Lperp\coloneqq\tfrac{1}{\|v\|}\Pi_{v^\perp}L^{-T}$, $\Pi_{v^{\perp}} \triangleq (I - \frac{v v^{T}}{\Vert v \Vert ^2}),$
 w is
-with $v=L^{-T}n$. Two consequences follow:
+with $v=L^{-T}n$. Two consequences follow from lower triangular structure:
 \note{Calc in appendix}
 \begin{lemma}\label{lem:triangular}
 \begin{enumerate}[label=(\roman*)]
-  \item $\sigma(J_\beta)=\sigma(L)\cup\sigma(D\Lperp)$, because the characteristic polynomial of a block
-  upper-triangular matrix is the product of those of its diagonal blocks.
+  \item $\sigma(J_\beta)=\sigma(L)\cup\sigma(D\Lperp)$ 
   \item The subspace $V=\R^2\oplus0$ of pure position displacements is invariant, with $J_\beta(w,0)=(Lw,0)$ at
-  \emph{every} point. The ``old position'' has no influence on the ``new direction''.
+  \emph{every} point. The 'new directions' are independent of the 'old positions'.
 \end{enumerate}
 \end{lemma}
-
+There is some redundancy in the Jacobian. To show this, we consider the component blocks which form $J_{\beta}.$ In particular, consider $DL_{\perp}$
 In~\eqref{eq:jacobian} the block $D\Lperp$ always has a zero eigenvalue in the radial direction. This is an artefact
 of working in $\R^2\supset\Sph^1$, and restricting to $T\Sph^1=n^\perp$ removes it. Doing so gives a $3\times3$
 Jacobian in the frame $\{\partial_{x_1},\partial_{x_2},\partial_\theta\}$. In angle coordinates the induced circle map
@@ -387,8 +387,6 @@ series formula is available) by \emph{fundamental-domain iteration}. The steps a
 \end{enumerate}
 
 \subsection{Normal hyperbolicity and the resonance $\lambda_1=\lambda_2^2$ (Task 1)}\label{sec:NH}
-\note{[added] The ingredients (spectra, $R$, the invariant subspace $V$) are all in the notes. The interpretation below was worked out while drafting, so check it carefully.}
-
 Which direction is tangent to $\Nb$ at the sink $p_+$? Orbits approach $p_+$ along the weakest contracting direction
 (\cref{rem:dynreading}). If $\lambda_1>\lambda_2^2$ then $\mu>\lambda_2$, so $\Nb$ is a $C^1$ graph over $\Sph^1$ with
 $T_{p_+}\Nb=\spn\{(0,R,1)\}$ (tangential rate $\mu$), and the normal directions $\partial_{x_1},\partial_{x_2}$ contract at
@@ -484,7 +482,6 @@ singularities to be born under the perturbation $\varphi$.
 \end{remark}
 
 \subsection{Contact spectral pairing: a linear contact algebra viewpoint}\label{sec:pairing}
-\note{[added] Strand (A) in action. The general statement is standard reasoning but should be checked against the literature on conformally symplectic linear algebra.}
 
 \begin{proposition}[spectral pairing at fixed points]\label{prop:pairing}
 Let $T$ be a contactomorphism of a $(2m+1)$-manifold with $T^*\alpha=\rho\,\alpha$, and let $T(z)=z$. Then $DT_z$
@@ -558,17 +555,14 @@ bounded (normally hyperbolic), logarithmic divergence (resonance), power-law div
 %=============================================================================
 \section{Research plan}\label{sec:plan}
 
-\subsection{Next steps: the resonant perturbation (Tasks 2 and 3)}\label{sec:plan-tasks}
-Fix $\lambda_1=\lambda^2$, $\lambda_2=\lambda$ and $f(x)=(\lambda^2x_1+ax_2^2,\ \lambda x_2)$. This is a diffeomorphism with
-$f^{-1}(y)=(\lambda^{-2}(y_1-a\lambda^{-2}y_2^2),\lambda^{-1}y_2)$ and $Df(0)=L$.
-
+\subsection{The resonant perturbation  - birth of singularities}\label{sec:plan-tasks}
+Fix $\lambda_1=\lambda^2$, $\lambda_2=\lambda$ and $f(x)=(\lambda^2x_1+ax_2^2,\ \lambda x_2)$. We will show that this perturbation introduces singularities into $\partial A$, and that the cause is complex eigenvalues of the boundary map. This perturbation introduces a condition which gives rise to complex eigenvalues for all non-vanishing $a$. 
 \begin{enumerate}[label=\textbf{(\alph*)},leftmargin=*]
   \item \textbf{Fixed points of $\beta_{f,\eps}$.} These solve $x-f(x)=\eps n$ and $Df(x)^Tn=cn$ with $c>0$, where
   \[
     Df(x)^{-T}=\begin{pmatrix}\lambda^{-2}&0\\-2ax_2\lambda^{-3}&\lambda^{-1}\end{pmatrix}.
   \]
-  \note{The notes use $(L+\varphi)^{-T}=L^{-T}+\varphi^{-T}$, which does not hold. The boundary map needs the derivative $Df(x)^{-T}=(L+D\varphi(x))^{-T}$, as above.}
-  Since $Df(x)^T$ is lower triangular with diagonal $(\lambda^2,\lambda)$, either $n=\pm e_2$ ($c=\lambda$; continuations of $q_\pm$,
+    Since $Df(x)^T$ is lower triangular with diagonal $(\lambda^2,\lambda)$, either $n=\pm e_2$ ($c=\lambda$; continuations of $q_\pm$,
   with $x=(a x_2^2/(1-\lambda^2),\pm\eps/(1-\lambda))$), or $c=\lambda^2$ and $n_2=2ax_2n_1/(\lambda^2-\lambda)$. Combined with
   $x_2=\eps n_2/(1-\lambda)$, the latter gives $n_2=0$ ($p_\pm$, unchanged) or
   \[
@@ -694,15 +688,13 @@ publishable on their own.
 
 %=============================================================================
 \section{Training and development}
-\note{Fill in from your records.}
 \begin{itemize}
   \item Taught courses (towards the departmental 100-hour requirement): [e.g.\ LTCC / TCC / MAGIC / Imperial MSc modules,
   with hours].
   \item ECRI professional skills: [courses and credits; 2 needed by the ESA].
   \item Plagiarism Awareness course: [completed / date]. Trusted Research e-learning: [completed / date].
-  \item DACR / Centre for Academic English initial training: [status].
   \item Seminars and reading groups: [dynamical systems seminar, etc.].
-  \item Self-study: differential geometry of tangent and normal bundles; stable manifold theorem (Perron method);
+  \item Self-study: differential geometry of tangent and normal bundles; stable manifold theorem;
   linear algebra and spectral theory; contact geometry and Legendrian fronts.
 \end{itemize}
 
