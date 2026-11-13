@@ -39,6 +39,7 @@
 \newcommand{\Sph}{\mathbb{S}}
 \newcommand{\Nb}{N^1_+\partial A}
 \newcommand{\Lperp}{L_\perp}
+\newcommand{\given}{\ \vert\ }
 \DeclareMathOperator{\spn}{span}
 \DeclareMathOperator{\diag}{diag}
 
@@ -128,7 +129,7 @@ $\leftrightarrow$ conjugate points, continuous time, numerics via extremals, non
 %=============================================================================
 \section{Beyond resonance}\label{sec:beyond}
 
-The boundary map decomposes into three functions capturing the core behaviour: dynamics, renormalisation, noise. The map decomposes as $$\beta_{f,\epsilon}(x, n) = (\phi_{\epsilon} \circ P \circ h_f)(x,n);$$ 
+The boundary map decomposes into three functions capturing the core behaviour: dynamics, renormalisation, noise. The map decomposes as $$\beta_{f,\eps}(x, n) = (\phi_{\eps} \circ P \circ h_f)(x,n);$$ 
 \[
 \begin{tikzcd}[column sep=large]
   \R^d\times\Sph^{d-1} \arrow[r, "h_f"] \arrow[rrr, bend right=18, "\beta_{f,\eps}"']
@@ -137,7 +138,7 @@ The boundary map decomposes into three functions capturing the core behaviour: d
   & \R^d\times\Sph^{d-1}
 \end{tikzcd}
 \]
-The Jacobian of the boundary map is then given by $$J_{\beta_{f, \epsilon}}(x, n) = J_{\phi_{\epsilon} \circ P \circ h_f}(x, n) = J_{\phi_{\epsilon}}(P \circ h_f(x, n)) \cdot J_{P}(h_f(x, n)) \cdot J_{h_f}(x, n).$$
+The Jacobian of the boundary map is then given by $$J_{\beta_{f, \eps}}(x, n) = J_{\phi_{\eps} \circ P \circ h_f}(x, n) = J_{\phi_{\eps}}(P \circ h_f(x, n)) \cdot J_{P}(h_f(x, n)) \cdot J_{h_f}(x, n).$$
 We consider each separately.
 
 \subsection{Dynamics}

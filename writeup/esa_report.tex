@@ -8,7 +8,7 @@
 \usepackage{enumitem}
 \usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
 \usepackage[capitalise,nameinlink]{cleveref}
-
+\usepackage{tikz-cd} 
 % ---------------------------------------------------------------------------
 % Drafting notes. Set \draftnotesfalse to hide every red note before submission.
 \newif\ifdraftnotes \draftnotestrue
@@ -30,6 +30,7 @@
 \newcommand{\Sph}{\mathbb{S}}
 \newcommand{\Nb}{N^1_+\partial A}
 \newcommand{\Lperp}{L_\perp}
+\newcommand{\given}{\ \vert\ }
 \DeclareMathOperator{\spn}{span}
 \DeclareMathOperator{\diag}{diag}
 
@@ -119,15 +120,24 @@ than~$1$. In that case:
 \end{enumerate}
 \end{theorem}
 
-\subsection{The boundary map and its geometry}\label{sec:bm-geometry}
+\subsection{The boundary map}\label{sec:bm-geometry}
 The boundary map~\eqref{eq:boundary-map} factorises as
-\begin{equation}\label{eq:factorisation}
-  \beta_{f,\eps} = \phi_\eps\circ P\circ h_f;\qquad
-  \R^d\times\Sph^{d-1}\xrightarrow{\ h_f\ }\R^d\times(\R^d\setminus\{0\})\xrightarrow{\ P\ }\R^d\times\Sph^{d-1}
-  \xrightarrow{\ \phi_\eps\ }\R^d\times\Sph^{d-1},
-\end{equation}
-with $h_f(x,n)=(f(x),Df(x)^{-T}n)$ (the dynamics), $P(x,n)=(x,n/\|n\|)$ (renormalisation) and
-$\phi_\eps(x,n)=(x+\eps n,n)$ (the noise). Each factor has a geometric meaning, as follows.
+$$\beta_{f,\eps}(x, n) = (\phi_{\eps} \circ P \circ h_f)(x,n);$$ 
+\[
+\begin{tikzcd}[column sep=large]
+  \R^d\times\Sph^{d-1} \arrow[r, "h_f"] \arrow[rrr, bend right=18, "\beta_{f,\eps}"']
+  & \R^d\times(\R^d\setminus\{0\}) \arrow[r, "P"]
+  & \R^d\times\Sph^{d-1} \arrow[r, "\phi_\eps"]
+  & \R^d\times\Sph^{d-1}
+\end{tikzcd}
+\]
+where 
+\begin{itemize}
+    \item $h_f(x,n)=(f(x),Df(x)^{-T}n)$ encapsulates the dynamics,
+    \item $P(x,n)=(x,n/\|n\|)$ is the renormalisation, 
+    \item $\phi_\eps(x,n)=(x+\eps n,n)$ encapsulates the bounded noise. 
+\end{itemize}
+Each factor has a geometric meaning, as follows.
 \newline
 \newline \noindent \emph{Normals transform by $Df^{-T}$.} A normal $n$ to a hypersurface $S$ at $x$ is characterised by what it
 annihilates: $\langle n,u\rangle=0$ for all $u\in T_xS$. Pushing a curve $\gamma\subset S$ with $\gamma(0)=x$,
@@ -142,6 +152,18 @@ $n(x)$ is also the normal of $\Gamma_\eps$ at $\Psi(x)$. This justifies $\phi_\e
 \newline
 \newline \emph{Renormalisation.} $D\pi_v=\frac{1}{\|v\|}\bigl(I-\frac{vv^T}{\|v\|^2}\bigr)=\frac{1}{\|v\|}\Pi_{v^\perp}$ for
 $\pi(v)=v/\|v\|$. It kills the radial direction and scales the rest by $1/\|v\|$.
+
+\subsection{Linearisation of the boundary map}
+The linearisation of the boundary map at a point is given by the Jacobian 
+\[
+    J_{\beta}(x, n): T_{(x, n)}\mathcal{M} \to T_{\beta(x, n)}\mathcal{M}, \quad \mathcal{M} \triangleq \R^d \times \Sph^{d-1}.
+\]
+A tangent vector at $(x, n)$ is a displacement $(w, v)$; $w$ is any change in position, and $v$ is a change of the normal. As $n$ must stay on the unit sphere, $\langle v, n \rangle = 0$ is forced. So, $$T_{(x,n)}\mathcal{M} = \R^d \times n^{\perp} = \lbrace  (w, v) \in \R^d \times \R^d \given \langle v, n\rangle = 0\rbrace,$$ 
+which has dimension $d + (d-1) = 2d-1$, where we have defined $n^{\perp} \triangleq \lbrace v \in \R^d \given \langle v, n \rangle =0 \rbrace.$ Setting $(x^{\prime}, n^{\prime}) = \beta(x, n)$, we see that 
+\[
+    J_{\beta}: \R^d \times n^{\perp} \to \R^d \times (n^{\prime})^{\perp}; \quad (x, n) \mapsto (x^{\prime}, n^{\prime}). 
+\]
+In general, $n^{\perp} \neq (n^{\prime})^{\perp}$, but if $(x, n) \in \text{Fix}(\beta_{f, \epsilon})$, then $J_{\beta}$ is an automorphism, and hence spectral analysis makes sense here.  
 
 \begin{lemma}[conformal contact property]\label{lem:contact}
 Let $\alpha=n\cdot dx$ on $\R^d\times\Sph^{d-1}$. Then
@@ -202,19 +224,21 @@ We focus on a particular example to demonstrate when normal-hypoerbolicity fails
 %=============================================================================
 \section{Preliminary results: the planar diagonal case}\label{sec:results}
 
-We consider a specific form of the boundary map problem. Take $d=2$, $f=L=\diag(\lambda_1,\lambda_2)$ with $0<\lambda_1<\lambda_2<1$. Write
+We consider a specific form of the boundary map problem. Take $d=2$, $f=L=\diag(\lambda_1,\lambda_2)$ with $0<\lambda_1<\lambda_2<1$. Write $\mu\coloneqq\frac{\lambda_1}{\lambda_2}\in(0,1)$,  $\beta\coloneqq\beta_{L,\eps},$
 \[
-  \mu\coloneqq\frac{\lambda_1}{\lambda_2}\in(0,1),\qquad \beta\coloneqq\beta_{L,\eps},\qquad
-  \beta(x,n)=\bigl(Lx+\eps\Lperp(n),\ \Lperp(n)\bigr),\quad \Lperp(n)=\frac{L^{-1}n}{\|L^{-1}n\|}.
+    \beta: \R^2 \times \Sph^1 \to \R^2 \times \Sph^1 ; \quad
+    \beta(x,n)=\bigl(Lx+\eps\Lperp(n),\ \Lperp(n)\bigr)
 \]
+where $\Lperp(n)=\frac{L^{-1}n}{\|L^{-1}n\|}$.
 We use coordinates $(x_1,x_2,\theta)$ on $\R^2\times\Sph^1$ with $n=(\cos\theta,\sin\theta).$ Note that in the linear case $L^{-T} = L^{-1}$.
+
 \subsection{Skew-product structure and fixed points}
 For linear $f$ the normal component of $\beta$ does not depend on $x$:
 \[
   \beta(x,n)=\bigl(\beta_1(x,n),\beta_2(n)\bigr),\qquad \beta_1(x,n)=Lx+\eps\beta_2(n),\qquad \beta_2=\Lperp .
 \]
 So $\beta$ is a skew product: the normal dynamics on $\Sph^1$ are autonomous and drive the position dynamics.
-This triangular structure is what makes the linear case solvable. For nonlinear $f$, the position and normal dynamics couple.  
+This triangular structure is what makes the linear case solvable. For nonlinear $f$, the positional and normal dynamics couple.  
 
 \begin{proposition}[fixed points]\label{prop:fps}
 $Fix(\beta) = \lbrace p_{\pm}, q_{\pm} \rbrace,$ where
@@ -247,19 +271,20 @@ eigenvector of $L$. Since $\frac{1}{1-\lambda_1}<\frac{1}{1-\lambda_2}$, the att
 weakly contracting directions.
 
 \subsection{Behaviour at Fixed Points}
-We inspect the local behaviour near the fixed points. 
-By the chain rule applied to~\eqref{eq:factorisation}, in ambient coordinates on $\R^2\times\R^2$ we get
+We inspect the local behaviour near the fixed points. We look at the linearisation of the boundary map at these points.  
+By the chain rule applied to~\eqref{eq:factorisation}, we get
 \begin{equation}\label{eq:jacobian}
 \begin{aligned}
   J_\beta(x,n)&=J_{\phi_\eps}J_PJ_{h_L}
   =\begin{pmatrix} I&\eps I\\0&I\end{pmatrix}\begin{pmatrix} I&0\\0&\tfrac{1}{\|v\|}\Pi_{v^\perp}\end{pmatrix}
    \begin{pmatrix} L&0\\0&L^{-T}\end{pmatrix}\\
   &=\begin{pmatrix} L&\eps\,D\Lperp\\0&D\Lperp\end{pmatrix},
-  \qquad D\Lperp\coloneqq\tfrac{1}{\|v\|}\Pi_{v^\perp}L^{-T},
-\end{aligned}
+ \end{aligned}
 \end{equation}
-with $v=L^{-T}n$. Two consequences follow.
-
+where  $ D\Lperp\coloneqq\tfrac{1}{\|v\|}\Pi_{v^\perp}L^{-T}$, $\Pi_{v^{\perp}} \triangleq (I - \frac{v v^{T}}{\Vert v \Vert ^2}),$
+w is
+with $v=L^{-T}n$. Two consequences follow:
+\note{Calc in appendix}
 \begin{lemma}\label{lem:triangular}
 \begin{enumerate}[label=(\roman*)]
   \item $\sigma(J_\beta)=\sigma(L)\cup\sigma(D\Lperp)$, because the characteristic polynomial of a block
