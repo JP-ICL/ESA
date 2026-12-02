@@ -1,0 +1,9 @@
+# latexmk settings for this document. Read by every tool that builds it
+# (vimtex in Neovim, `paper build`, the GitHub Action), since all run latexmk
+# from this folder.
+$pdf_mode = 1;
+$aux_dir = 'build';             # aux, log, fls, fdb_latexmk, out, toc, bbl ...
+$emulate_aux_dir = 1;           # honour aux_dir with pdflatex (not only MiKTeX)
+# SyncTeX and file:line errors from every build, so the editor's preview can
+# follow the cursor and name the failing line whichever tool built the PDF
+$pdflatex = 'pdflatex -synctex=1 -file-line-error %O %S';

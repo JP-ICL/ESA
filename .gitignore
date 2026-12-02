@@ -34,3 +34,6 @@ __pycache__/
 
 # Stashed content
 writeup/sections/*
+
+# latexmk aux_dir (writeup/latexmkrc)
+build/
