@@ -1,5 +1,4 @@
 \documentclass[11pt,a4paper]{article}
-
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx}
@@ -13,6 +12,9 @@
 % Drafting notes. Set \draftnotesfalse to hide every red note before submission.
 \newif\ifdraftnotes \draftnotestrue
 \newcommand{\note}[1]{\ifdraftnotes{\color{BrickRed}\textsf{\footnotesize[Draft note: #1]}}\fi}
+% Rough passage to revisit: any content (paragraphs, display maths, lists)
+% turns red while drafting and prints normally once \draftnotesfalse is set.
+\newenvironment{rough}{\par\ifdraftnotes\color{BrickRed}\fi}{\par}
 % ---------------------------------------------------------------------------
 
 \newtheorem{theorem}{Theorem}[section]
@@ -141,7 +143,7 @@
         \end{itemize}
         Each factor has a geometric interpretation:
         \newline \noindent \emph{Normals transform by $Df^{-T}$.} A normal $n$ to a hypersurface $S$ at $x$ is characterised by what it
-        annihilates: $\langle n,u\rangle=0$ for all $u\in T_xS$. Pushing a curve $\gamma\subset S$ with $\gamma(0)=x$,
+        annihilates: $\langle n,u\rangle=1$ for all $u\in T_xS$. Pushing a curve $\gamma\subset S$ with $\gamma(0)=x$,
         $\gamma'(0)=u$ forward gives $(f\circ\gamma)'(0)=Df(x)u\in T_{f(x)}f(S)$. So the new normal $n'$ must satisfy
         $\langle n',Df(x)u\rangle=\langle Df(x)^Tn',u\rangle=0$ for all $u$, giving $n'\propto Df(x)^{-T}n$. Normals are
         covectors, which explains the inverse transpose in~\eqref{eq:boundary-map}.
@@ -164,7 +166,7 @@
         \[
             J_{\beta}: \R^d \times n^{\perp} \to \R^d \times (n^{\prime})^{\perp}; \quad (x, n) \mapsto (x^{\prime}, n^{\prime}). 
         \]
-        In general, $n^{\perp} \neq (n^{\prime})^{\perp}$, but if $(x, n) \in \text{Fix}(\beta_{f, \epsilon})$, then $J_{\beta}$ is an automorphism, and hence spectral analysis makes sense here.  
+        In general, $n^{\perp} \neq (n^{\prime})^{\perp}$, but if $(x, n) \in \text{fix}(\beta_{f, \epsilon})$, then $J_{\beta}$ is an automorphism, and hence spectral analysis makes sense here.  
 
         \begin{lemma}[conformal contact property]\label{lem:contact}
             Let $\alpha=n\cdot dx$ on $\R^d\times\Sph^{d-1}$. Then
@@ -179,7 +181,7 @@
         \end{proof}
 
     \subsection{Hyperbolicity, invariant manifolds and persistence}
-        Define the set of fixed points of  map T as $$\text{Fix}(T) \triangleq \lbrace x \in X \ \vert \ Tx = x \rbrace.$$ If $T$ is at least $C^1$, then the set of hyperbolic fixed points is given by $$ \text{HypFix}(T) \triangleq \lbrace x \in \text{Fix}(T) \ \vert \ \sigma(DT(x)) \cap \lbrace \vert z\vert=1\rbrace = \emptyset\rbrace \subset \text{Fix}(T).$$ Let $p \in \text{HypFix}(T)$ be a hyperbolic fixed point, then the tangent space decomposes into stable and unstable parts $$T_pX = E^s \oplus E^u$$ 
+        Define the set of fixed points of  map T as $$\text{Fix}(T) \triangleq \lbrace x \in X \ \vert \ Tx = x \rbrace.$$ If $T$ is at least $C^1$, then the set of hyperbolic fixed points is given by $$ \text{hypfix}(T) \triangleq \lbrace x \in \text{fix}(T) \ \vert \ \sigma(DT(x)) \cap \lbrace \vert z\vert=1\rbrace = \emptyset\rbrace \subset \text{fix}(T).$$ Let $p \in \text{hypfix}(T)$ be a hyperbolic fixed point, then the tangent space decomposes into stable and unstable parts $$T_pX = E^s \oplus E^u$$ 
 
         \noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
 
@@ -293,17 +295,22 @@
                     \emph{every} point. The 'new directions' are independent of the 'old positions'.
             \end{enumerate}
         \end{lemma}
-        There is some redundancy in the Jacobian. To show this, we consider the component blocks which form $J_{\beta}.$ In particular, consider $DL_{\perp}$
-        In~\eqref{eq:jacobian} the block $D\Lperp$ always has a zero eigenvalue in the radial direction. This is an artefact
-        of working in $\R^2\supset\Sph^1$, and restricting to $T\Sph^1=n^\perp$ removes it. Doing so gives a $3\times3$
-        Jacobian in the frame $\{\partial_{x_1},\partial_{x_2},\partial_\theta\}$. In angle coordinates the induced circle map
-        is
-        \begin{equation}\label{eq:circle}
-            \tan\theta'=\mu\tan\theta,\qquad g'(\theta)\coloneqq\frac{d\theta'}{d\theta}=\frac{\mu}{\cos^2\theta+\mu^2\sin^2\theta}\in[\mu,\mu^{-1}].
-        \end{equation}
+        \begin{rough}
+            There is some redundancy in the Jacobian, resulting from viewing $\Sph^1$ extrinsically as $\Sph^1 \subset \R^2$ . 
+
+            There is some redundancy in the Jacobian. To show this, we consider the component blocks which form $J_{\beta}.$ In particular, consider $DL_{\perp}$
+            In~\eqref{eq:jacobian} the block $D\Lperp$ always has a zero eigenvalue in the radial direction. This is an artefact
+            of working in $\R^2\supset\Sph^1$, and restricting to $T\Sph^1=n^\perp$ removes it. Doing so gives a $3\times3$
+            Jacobian in the frame $\{\partial_{x_1},\partial_{x_2},\partial_\theta\}$. In angle coordinates the induced circle map
+            is
+            \begin{equation}\label{eq:circle}
+                \tan\theta'=\mu\tan\theta,\qquad g'(\theta)\coloneqq\frac{d\theta'}{d\theta}=\frac{\mu}{\cos^2\theta+\mu^2\sin^2\theta}\in[\mu,\mu^{-1}].
+            \end{equation}
+
+        \end{rough}
 
         \begin{proposition}[spectra and eigenvectors]\label{prop:spectra}
-            In the frame $\{\partial_{x_1},\partial_{x_2},\partial_\theta\}$,
+            Evaluating the fixed points at the linearisation, we find
             \[
                 J_\beta(p_+)=\begin{pmatrix}\lambda_1&0&0\\0&\lambda_2&\eps\mu\\0&0&\mu\end{pmatrix},\qquad
                 J_\beta(q_+)=\begin{pmatrix}\lambda_1&0&-\eps\mu^{-1}\\0&\lambda_2&0\\0&0&\mu^{-1}\end{pmatrix}.
@@ -345,212 +352,6 @@
             $w_1=-\tilde R$. The remaining eigenvectors are immediate since $L$ is diagonal.
         \end{proof}
 
-        \begin{remark}[the $\pm$ symmetry]\label{rem:symmetry}
-            The involution $\sigma(x,n)=(-x,-n)$ satisfies $\beta_{f,\eps}\circ\sigma=\sigma\circ\beta_{f,\eps}$ whenever $f$ is
-            odd, $f(-x)=-f(x)$: then $Df(-x)=Df(x)$ and $\beta_{f,\eps}(-x,-n)=-\beta_{f,\eps}(x,n)$. This is why $p_+\leftrightarrow p_-$
-            and $q_+\leftrightarrow q_-$ share spectra, with $D\sigma=\diag(-1,-1,1)$ mapping the eigenvectors as in
-            \cref{tab:eig}. The symmetry \emph{breaks} for the Task~2 map $f_a(x)=(\lambda^2x_1+ax_2^2,\lambda x_2)$, which is even in $x_2$.
-            Since $f_a(-x)=-f_{-a}(x)$, $\sigma$ instead conjugates $\beta_{f_a,\eps}$ to $\beta_{f_{-a},\eps}$, so the sides of $A'$
-            near $p_+$ and $p_-$ swap roles when $a$ changes sign. The reflection $(x_1,x_2,\theta)\mapsto(x_1,-x_2,-\theta)$ remains a
-            symmetry for every $a$, because $f_a$ commutes with $\diag(1,-1)$.
-        \end{remark}
-
-    \subsection{Global structure of the invariant normal bundle}
-
-        By~\eqref{eq:circle} the circle map $\Lperp$ has attracting fixed points $\theta\in\{0,\pi\}$ (derivative $\mu$) and
-        repelling fixed points $\theta=\pm\pi/2$ (derivative $\mu^{-1}$). Every other orbit moves monotonically from $\pm e_2$
-        towards $\pm e_1$.
-
-        \begin{proposition}\label{prop:structure}
-            $\Nb=\{p_+,p_-\}\cup W^u(q_+)\cup W^u(q_-)$. Each $W^u(q_\pm)$ consists of $q_\pm$ and two branches, which are
-            heteroclinic orbits to $p_+$ and $p_-$. In particular, the unstable set $\Sigma=\bigcup_{p\in\mathrm{Fix}(\beta)}W^u(p)$
-            equals $\Nb$, and all recurrent dynamics of $\beta|_{\Nb}$ is at the four fixed points.
-        \end{proposition}
-        \begin{proof}\note{[added] The notes pose the identity as a question (``what makes this true?''); this is a proof sketch using \cref{thm:LRT}.}
-            By \cref{thm:LRT}(iii),(iv), $\Nb$ is a compact invariant curve, the graph of $n\mapsto x(n)$ over $\Sph^1$, on which
-            $\beta$ is conjugate to $\Lperp$. Let $z=(x(n),n)\in\Nb$ with $n\notin\{\pm e_1\}$. Then $n$ lies in an open arc
-            bounded by some $\pm e_2$, and $\Lperp^{-k}(n)\to\pm e_2$, so $\beta^{-k}(z)\to q_\pm$ and $z\in W^u(q_\pm)$. Conversely,
-            $\Nb$ is a $\beta$-invariant curve through the saddle $q_\pm$ consisting near $q_\pm$ of points whose backward orbits stay
-            close to $q_\pm$, so it coincides locally with the one-dimensional local unstable manifold. Then
-            $W^u(q_\pm)=\bigcup_k\beta^k(W^u_{\mathrm{loc}})\subset\Nb$ by invariance. Finally, $p_\pm\notin W^u(q_\pm)$ because they are
-            fixed.
-        \end{proof}
-
-        This yields an algorithm for computing $\Nb$ (and later the Legendrian curve $\mathcal{L}'$ for nonlinear $f$, where no
-        series formula is available) by \emph{fundamental-domain iteration}. The steps are:
-        \begin{enumerate}
-            \item Take the unstable eigenvalue $\kappa=\mu^{-1}$ and eigenvector $v^u$ of $J_\beta(q)$.
-            \item Seed $N$ points on the fundamental domain $\{q+tv^u: t\in[\delta/\kappa,\delta]\}$ with $\delta\approx10^{-7}$. This
-                segment is $O(\delta^2)$-close to $W^u(q)$ because $T_qW^u=E^u$.
-            \item Iterate under $\beta$. The images $\beta^k(S)$ tile $W^u(q)$, and the initial error is contracted transversally
-                (rates $\lambda_1,\lambda_2$) while the arc grows (rate $\kappa$).
-        \end{enumerate}
-
-    \subsection{Normal hyperbolicity and the resonance $\lambda_1=\lambda_2^2$ (Task 1)}\label{sec:NH}
-        Which direction is tangent to $\Nb$ at the sink $p_+$? Orbits approach $p_+$ along the weakest contracting direction
-        (\cref{rem:dynreading}). If $\lambda_1>\lambda_2^2$ then $\mu>\lambda_2$, so $\Nb$ is a $C^1$ graph over $\Sph^1$ with
-        $T_{p_+}\Nb=\spn\{(0,R,1)\}$ (tangential rate $\mu$), and the normal directions $\partial_{x_1},\partial_{x_2}$ contract at
-        rates $\lambda_1,\lambda_2$. If $\lambda_1<\lambda_2^2$ then $T_{p_+}\Nb=\spn\{\partial_{x_2}\}$ (tangential rate $\lambda_2$), because
-        $x'(\theta)\to\infty$ (\cref{prop:curvature}). At the resonance $\lambda_1=\lambda_2^2$ the eigenvector $(0,R,1)$
-        \emph{degenerates}: $\mu=\lambda_2$ is a double eigenvalue, $J_\beta(p_+)$ has a $2\times2$ Jordan block (confirmed numerically),
-        and again $T_{p_+}\Nb=\spn\{\partial_{x_2}\}$.
-
-        \begin{proposition}\label{prop:NH}
-            \begin{enumerate}[label=(\roman*)]
-                \item At the resonance $\lambda_1=\lambda_2^2$, $\Nb$ admits no $D\beta$-invariant complement at $p_+$. Hence $\beta_{L,\eps}$ is
-                    not normally hyperbolic at $\Nb$ in any sense. \emph{(Task~1.)}
-                \item With normal hyperbolicity in the uniform-rate form~\eqref{eq:NH}, $\beta_{L,\eps}$ is normally hyperbolic at $\Nb$ if
-                    and only if $\lambda_1>\lambda_2^2$.
-            \end{enumerate}
-        \end{proposition}
-        \begin{proof}[Proof sketch]
-            (i) $J_\beta(p_+)=\lambda_1\oplus J_2(\lambda_2)$, with a Jordan block on $\spn\{\partial_{x_2},\partial_\theta\}$. Its invariant
-            2-planes are $\spn\{\partial_{x_1},\partial_{x_2}\}$ and $\spn\{\partial_{x_2},\partial_\theta\}$, and both contain
-            $T_{p_+}\Nb=\spn\{\partial_{x_2}\}$.
-
-            (ii) \emph{Sufficiency.} Take $E^s=V=\R^2\oplus0$. By \cref{lem:triangular}(ii) it is invariant along all of $\Nb$, with
-            $D\beta^k|_{E^s}=L^k$, so $\|D\beta^k|_{E^s}\|=\lambda_2^k$. It is complementary to $T\Nb$ because $\Nb$ is a $C^1$ graph over
-            $\Sph^1$: the derivative series for $x'(\theta)$ converges uniformly when $\lambda_1>\lambda_2^2$. The $\theta$-coordinate
-            then gives a norm on $T\Nb$ uniformly equivalent to the ambient one, and in it
-            $m(D\beta^k|_{T\Nb})\ge\prod_j g'(\theta_j)\ge\mu^k$ by~\eqref{eq:circle}. So~\eqref{eq:NH} holds with $a=\lambda_2<b=\mu$.
-            \emph{Necessity.} Let $\lambda_1\le\lambda_2^2$. At the saddle $q_+$ the eigenvalues $\lambda_1,\lambda_2,\mu^{-1}$ are distinct
-            and $T_{q_+}\Nb=E^u$, so the only invariant complement is $V$. On $V$, $\|D\beta^k\|=\lambda_2^k$, which forces $a\ge\lambda_2$.
-            At $p_+$, $T_{p_+}\Nb=\spn\{\partial_{x_2}\}$ is contracted at rate $\lambda_2$, which forces $b\le\lambda_2$. Hence no constants
-            $a<b$ exist.
-        \end{proof}
-
-        \begin{remark}
-            The necessity argument is \emph{global}: it compares the normal rate at $q_\pm$ with the tangential rate at $p_\pm$. For
-            $\lambda_1<\lambda_2^2$ the \emph{local} domination condition at $p_+$ holds again (normal rates $\lambda_1,\mu$ versus
-            tangential $\lambda_2$). Numerical checks along the heteroclinic orbit $q_+\to p_+$ suggest that, under the relative
-            (pointwise) definition of Hirsch--Pugh--Shub~\cite{HPS77}, normal hyperbolicity may in fact hold in this regime, with a
-            splitting that rotates from $V$ at $q_+$ to $\spn\{\partial_{x_1},(0,R,1)\}$ at $p_+$. Only the resonance fails under every
-            definition.
-        \end{remark}
-        \note{Check which definition the persistence paper~\cite{KLRTTT23} uses. The referee check suggests it uses global constants, which matches~\eqref{eq:NH} and (ii).}
-
-        The geometric meaning is the curvature of $\partial A$ at its flattest points. Parametrise $\partial A$ by the normal
-        angle, $\theta\mapsto x(\theta)=x(n(\theta))$. Then $x'(\theta)$ is tangent to $\partial A$, and $|x'(\theta)|$ is the
-        radius of curvature. When $\Nb$ is a $C^1$ graph, its tangent vector $(x'(\theta),1)$ at a fixed point is the
-        $\theta$-eigenvector. So \emph{$\tilde R$ is the radius of curvature of $\partial A$ at $q_\pm$, and, when
-        $\lambda_1>\lambda_2^2$, $R$ is the radius of curvature at $p_\pm$.} (For $\lambda_1<\lambda_2^2$ we have $R<0$, and $(0,R,1)$ is
-        a strong-stable direction transverse to $\Nb$.)
-
-        \begin{proposition}[curvature at $p_\pm$ and $q_\pm$]\label{prop:curvature}
-            The curvature of $\partial A$ at $q_\pm$ is $(\lambda_2-\lambda_1^2)/(\eps\lambda_2)>0$. At $p_\pm$:
-            \begin{enumerate}[label=(\roman*)]
-                \item if $\lambda_1>\lambda_2^2$, the curvature is $\kappa(p_\pm)=\dfrac{\lambda_1-\lambda_2^2}{\eps\lambda_1}>0$;
-                \item if $\lambda_1\le\lambda_2^2$, the radius of curvature diverges as $\theta\to0$ and $\kappa(p_\pm)=0$. Numerically, the
-                    divergence is logarithmic, $|x'(\theta)|\sim\frac{\eps\log(1/|\theta|)}{\log(\lambda_2/\lambda_1)}$, at the resonance, and a
-                    power law $|x'(\theta)|\asymp|\theta|^{-\alpha}$ with $\alpha=\log(\lambda_2^2/\lambda_1)/\log(\lambda_2/\lambda_1)\in(0,1)$ when
-                    $\lambda_1<\lambda_2^2$.
-            \end{enumerate}
-        \end{proposition}
-        \begin{proof}[Proof of (i) and divergence in (ii)]
-            Since $L$ is symmetric, $\Lperp^{-k}(n)=L^kn/\|L^kn\|$, so by \cref{thm:LRT}(iii)
-            \[
-                x_2(\theta)=\eps\sum_{k\ge0}\frac{\lambda_2^{2k}\sin\theta}{\sqrt{\lambda_1^{2k}\cos^2\theta+\lambda_2^{2k}\sin^2\theta}} .
-            \]
-            Differentiating termwise at $\theta=0$ gives $x_2'(0)=\eps\sum_k(\lambda_2^2/\lambda_1)^k$, which equals
-            $\eps\lambda_1/(\lambda_1-\lambda_2^2)=R$ if $\lambda_2^2<\lambda_1$ (uniform convergence of the derivative series near $\theta=0$).
-            Otherwise $x_2'(\theta)\to\infty$ as $\theta\to0$ by Fatou's lemma, since the terms are positive. Also $x_1'(0)=0$ by symmetry. The computation at $q_\pm$ is identical with the roles of the indices exchanged, and it always
-            converges since $\lambda_1^2<\lambda_2$. The asymptotic rates in (ii) follow heuristically by counting the terms with
-            $\mu^{-k}|\theta|\lesssim1$ and are confirmed numerically in \cref{fig:curv}.
-        \end{proof}
-
-        Some checks and consequences:
-        \begin{itemize}
-            \item For $\lambda_1=\lambda_2=\lambda$ the formulas reduce to $\kappa=(1-\lambda)/\eps$, the curvature of the disc
-                $A=B_{\eps/(1-\lambda)}(0)$.
-            \item In all regimes the curvature $1/|x'(\theta)|$ is continuous, tending to $0$ at $p_\pm$ when $\lambda_1\le\lambda_2^2$. So
-                $\partial A$ is $C^2$ in the diagonal planar case. This is consistent with the task sheet's statement that $\partial A$ is
-                $C^2$, which goes beyond the $C^1$ proved in~\cite{LRT23}.
-            \item Higher regularity is subtler. At the resonance the curvature has no H\"older modulus at $p_\pm$. For $\lambda_1>\lambda_2^2$,
-                numerically $(R-|x'(\theta)|)/R\asymp|\theta|^{\gamma}$ with $\gamma=\log(\lambda_1/\lambda_2^2)/\log(\lambda_2/\lambda_1)$. Note that
-                $\gamma<1$ exactly when $\lambda_1^2<\lambda_2^3$, i.e.\ when the $2$-normal hyperbolicity condition $\lambda_2<\mu^2$ fails at
-                $p_\pm$. This links $r$-normal hyperbolicity to the precise smoothness question left open in~\cite{LRT23}.
-        \end{itemize}
-        \note{The ``not better than'' statements are conjectures from the asymptotics. They need proofs, and are natural first lemmas for the thesis.}
-
-        \begin{remark}[a dynamical reading]\label{rem:dynreading}
-            At $p_+$, orbits approach along the \emph{weakest} contracting direction. If $\lambda_1>\lambda_2^2$ this is the
-            tangential direction ($\mu>\lambda_2$), so $\Nb$ is a smooth graph and $\partial A$ is genuinely curved at $p_\pm$. If
-            $\lambda_1<\lambda_2^2$ the weakest direction is $\partial_{x_2}$, which is normal to the fibre, so $\Nb$ arrives at $p_+$
-            tangent to $\partial_{x_2}$. In that case $\theta\sim|x_2|^{1/(1-\alpha)}$ along $\Nb$, and $\partial A$ is flat to higher
-            order at $p_\pm$. The resonance is the transition between the two regimes, which is where the task sheet expects
-            singularities to be born under the perturbation $\varphi$.
-        \end{remark}
-
-    \subsection{Contact spectral pairing: a linear contact algebra viewpoint}\label{sec:pairing}
-
-        \begin{proposition}[spectral pairing at fixed points]\label{prop:pairing}
-            Let $T$ be a contactomorphism of a $(2m+1)$-manifold with $T^*\alpha=\rho\,\alpha$, and let $T(z)=z$. Then $DT_z$
-            preserves $\xi_z=\ker\alpha_z$, acts on $T_zM/\xi_z$ as multiplication by $\rho(z)$, and $DT_z|_{\xi_z}$ is conformally
-            symplectic for $d\alpha|_{\xi_z}$ with factor $\rho(z)$. Hence
-            \[
-                \sigma(DT_z)=\{\rho(z)\}\ \cup\ \{\nu_1,\rho/\nu_1,\dots,\nu_m,\rho/\nu_m\}.
-            \]
-        \end{proposition}
-        \begin{proof}
-            At a fixed point, $\alpha_z(DT_zv)=\rho(z)\alpha_z(v)$, which gives the first two claims. Moreover
-            $T^*d\alpha=d\rho\wedge\alpha+\rho\,d\alpha$, and on $\xi_z$ the first term vanishes. A linear map $S$ with
-            $S^*\omega=\rho\,\omega$ satisfies $S^T\Omega S=\rho\,\Omega$, so $S$ is similar to $\rho S^{-T}$ and its spectrum is invariant under
-            $\nu\mapsto\rho/\nu$.
-        \end{proof}
-
-        For the boundary map, $\rho=\|Df(x)^{-T}n\|^{-1}$ (\cref{lem:contact}). In the diagonal case, $\xi_{p_+}=\spn\{\partial_{x_2},\partial_\theta\}$
-        and $\rho(p_+)=\|L^{-1}e_1\|^{-1}=\lambda_1$. Indeed $\sigma(J_\beta(p_+))=\{\lambda_1\}\cup\{\lambda_2,\lambda_1/\lambda_2\}$, and
-        the pair multiplies to $\rho$. At $q_\pm$, $\rho=\lambda_2$ and the pair is $\{\lambda_1,\lambda_2/\lambda_1\}$. This
-        reorganises \cref{sec:NH}:
-        \begin{itemize}
-            \item The Legendrian tangent direction lies in $\xi$ (Legendrian submanifolds are tangent to $\ker\alpha$), so it carries
-                one member $\nu_T$ of a pair. Since orbits approach a sink along the weakest direction, $\nu_T$ is the \emph{larger}
-                member of the pair: $\nu_T=\mu$ if $\lambda_1>\lambda_2^2$ and $\nu_T=\lambda_2$ if $\lambda_1<\lambda_2^2$.
-            \item The resonance $\lambda_1=\lambda_2^2$ is precisely the \emph{collision} $\nu=\rho/\nu=\sqrt\rho$ within the pair, where
-                the Legendrian tangent switches from one member of the pair to the other. Locally at $p_\pm$ this collision is the only
-                place where normal hyperbolicity fails (\cref{prop:NH}(i)). The failure on the whole region $\lambda_1<\lambda_2^2$ under
-                the uniform definition (\cref{prop:NH}(ii)) is a global mismatch between $p_\pm$ and $q_\pm$.
-            \item By analogy with Krein collisions, a generic perturbation through a collision can send the pair into the complex
-                plane, onto the circle $|\nu|=\sqrt{\rho}$. This is the mechanism suggested by the task sheet for the birth of
-                singularities. We verified the pairing numerically at fixed points of boundary maps of a non-diagonal linear map,
-                the Task~2 map and a H\'enon-like map. In each case the eigenvalues on $\xi$ multiply to $\rho$ to machine precision.
-        \end{itemize}
-
-    \subsection{Numerical experiments}\label{sec:numerics}
-        \note{[added] Figures and checks generated while drafting with the attached \texttt{boundary\_map\_numerics.py} and \texttt{pairing\_checks.py} (JAX). Re-run and adapt them yourself.}
-        The boundary map was implemented in \textsc{JAX} in the coordinates $(x_1,x_2,\theta)$, with Jacobians computed by automatic
-        differentiation. The following checks were performed:
-        \begin{itemize}
-            \item the fixed points of \cref{prop:fixed} satisfy $|\beta(z)-z|<10^{-15}$, and the spectra and eigenvectors of
-                \cref{prop:spectra} are reproduced to machine precision for $(\lambda_1,\lambda_2)=(0.3,0.5)$ and $(0.4,0.7)$, including the
-                sign of $(-\tilde R,0,1)$ at $q_+$;
-            \item $W^u(q_\pm)$ from fundamental-domain iteration agrees with the series of \cref{thm:LRT}(iii) to $3\times10^{-15}$,
-                confirming \cref{prop:structure} (\cref{fig:bm});
-            \item $\beta^*\alpha=\alpha/\|L^{-T}n\|$ at random points (\cref{lem:contact});
-            \item at $(\lambda_1,\lambda_2)=(0.49,0.7)$, $J_\beta(p_+)$ has $\operatorname{rank}(J_\beta-\lambda_2I)=2$, i.e.\ a Jordan block;
-            \item the radius of curvature at $p_+$ converges to $R$ as $\theta\to0$ in the normally hyperbolic regime (at $\theta=10^{-10}$ it is
-                $5.998$ versus $R=6$, with the correction $\asymp\theta^\gamma$), has fitted log-slope $-1.4427$
-                (predicted $-1/\log2$) at the resonance $(0.25,0.5)$, and has fitted power $-0.247$ (predicted $-0.2435$) at $(0.2,0.5)$
-                (\cref{fig:curv}).
-        \end{itemize}
-
-        \begin{figure}[ht]
-            \centering
-            \includegraphics[width=\textwidth]{fig_boundary_map.pdf}
-            \caption{$(\lambda_1,\lambda_2,\eps)=(0.3,0.5,1)$. (a) The attractor boundary $\partial A$ (thick grey), with the nested
-                sets $\partial\mathcal{L}^k_\eps(0)$ converging to it, and the projections of $W^u(q_+)$ (red) and $W^u(q_-)$ (blue)
-                computed by fundamental-domain iteration. Arrows are the outward normals at the fixed points. (b) The same curves in
-            $\R^2\times\Sph^1$: the Legendrian curve $\Nb$ is the union of the four fixed points and the four heteroclinic branches.}
-            \label{fig:bm}
-        \end{figure}
-
-        \begin{figure}[ht]
-            \centering
-            \includegraphics[width=0.62\textwidth]{fig_curvature.pdf}
-            \caption{Radius of curvature $|x'(\theta)|$ of $\partial A$ near $p_+$ in the three regimes of \cref{prop:curvature}:
-            bounded (normally hyperbolic), logarithmic divergence (resonance), power-law divergence.}
-            \label{fig:curv}
-        \end{figure}
 
         %=============================================================================
 \section{Research plan}\label{sec:plan}

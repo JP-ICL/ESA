@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+% ---------------------------------------------------------------------------
+% Drafting notes, as in esa_report.tex.
+\newif\ifdraftnotes \draftnotestrue
+\newcommand{\note}[1]{\ifdraftnotes{\color{BrickRed}\textsf{\footnotesize[Draft note: #1]}}\fi}
+% ---------------------------------------------------------------------------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Keep in sync with esa_report.tex.
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\Nb}{N^1_+\partial A}
+\newcommand{\Lperp}{L_\perp}
+\newcommand{\given}{\ \vert\ }
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\diag}{diag}
+
+\title{\textbf{Background}\\[0.5em]
+\large Working definitions and standard results}
+\author{John Parry}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\noindent Standard material used in the spin-out notes, kept here so it does not interrupt the main argument. Labels
+are available in \texttt{spinout.tex} with the prefix \texttt{BG-}, e.g.\ \texttt{BG-thm:inverse}.
+
+%=============================================================================
+\section{Calculus}\label{sec:calculus}
+
+\begin{theorem}[Inverse function theorem]\label{thm:inverse}
+
+\end{theorem}
+
+\begin{theorem}[Implicit function theorem]\label{thm:implicit}
+
+\end{theorem}
+
+\begin{remark}
+
+\end{remark}
+
+\end{document}

@@ -25,10 +25,10 @@ jobs:
         uses: xu-cheng/latex-action@v4
         with:
           working_directory: writeup
-          root_file: esa_report.tex
+          root_file: rewrite.tex
 
       - name: Name the PDF
-        run: cp "writeup/esa_report.pdf" "esa.pdf"
+        run: cp "writeup/rewrite.pdf" "esa.pdf"
 
       - name: Publish PDF to the `pdf` branch
         if: github.ref == 'refs/heads/main'

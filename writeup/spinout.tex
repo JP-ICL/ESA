@@ -11,6 +11,8 @@
 % so compile esa_report.tex first. xr-hyper must load before hyperref.
 \usepackage{xr-hyper}
 \externaldocument[ESA-]{esa_report}
+% Standard results kept out of the main text: \cref{BG-thm:inverse} etc.
+\externaldocument[BG-]{background}
 \usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
 \usepackage[capitalise,nameinlink]{cleveref}
 

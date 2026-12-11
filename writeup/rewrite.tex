@@ -1,0 +1,603 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\usepackage{tikz-cd} 
+% ---------------------------------------------------------------------------
+% Drafting notes. Set \draftnotesfalse to hide every red note before submission.
+\newif\ifdraftnotes \draftnotestrue
+\newcommand{\note}[1]{\ifdraftnotes{\color{BrickRed}\textsf{\footnotesize[Draft note: #1]}}\fi}
+% Rough passage to revisit: any content (paragraphs, display maths, lists)
+% turns red while drafting and prints normally once \draftnotesfalse is set.
+\newenvironment{rough}{\par\ifdraftnotes\color{BrickRed}\fi}{\par}
+% ---------------------------------------------------------------------------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\Nb}{N^1_+\partial A}
+\newcommand{\Lperp}{L_\perp}
+\newcommand{\given}{\ \vert\ }
+\newcommand{\RS}{\R^2 \times \Sph^1}
+\newcommand{\RSd}{\R^d \times \Sph^{d-1}}
+\newcommand{\dAS}{\partial A \times \Sph^{1}}
+\newcommand{\dASd}{\partial A \times \Sph^{d-1}}
+\newcommand{\mani}{\mathcal{M}}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\diag}{diag}
+
+\title{\textbf{ESA: Boundaries of attractors with bounded noise:\\ boundary maps, normal hyperbolicity and singularities}\\[0.5em]
+\large Early Stage Assessment}
+\author{John Parry\\[0.2em]
+    \small Department of Mathematics, Imperial College London\\
+\small Supervisor(s): Professor Jeroen Lamb \quad Dynamical Systems group}
+\date{\today}
+
+%=============================================================================
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+\end{abstract}
+
+\section{Introduction and problem statement}\label{sec:intro}
+    It has been shown that, for systems with bounded noise, trajectories can become trapped in a bounded invariant set. Understanding the \emph{shape} of these attractors is a prerequisite for a bifurcation theory of bounded-noise systems. \\ 
+
+    \noindent Consider the map
+    \begin{equation}\label{eq:basedynamics}
+        x_{i+1} = f(x_i) + \xi_i,\qquad x_i\in\R^d, \qquad \xi_{i} \in \overline{B_{\epsilon}(0)}
+    \end{equation}
+    where $f$ is a diffeomorphism and the $\xi_i$ are i.i.d. random variables supported on the closed ball of radius
+    $\eps$. The \emph{compound} dynamics (all possible trajectories from a starting set) are captured by the set-valued map
+    \[
+        F_{f,\eps}(C) = \overline{B_\eps(f(C))} = \{f(x)+y : x\in C,\ \|y\|\le\eps\},
+    \]
+    acting on $C \in \mathcal{K}(\R^d)$, the space of compact sets on $\R^d$. The set-valued dynamics are governed by 
+    \begin{equation}\label{eq:setdynamics}
+        C_{i+1} = F_{f, \epsilon}(C_i).
+    \end{equation}
+    Attractors of~\eqref{eq:basedynamics} - compact sets which are attracting and minimally forward invariant -
+    are fixed points of $F_{f,\eps}$; in the linear case the fixed point is unique and globally attracting~\cite{LRT23}. \\
+
+    \noindent The evolution of the set-valued dynamics is further linked with the action of a diffeomorphism - the \emph{boundary map} - on the set of points equipped with their outward unit normals, denoted $\dASd \subset \RSd.$ The map is given by
+    \begin{align}\label{eq:boundary-map}
+        &\beta_{f,\eps} : \RSd \to \RSd; \nonumber \\
+        &\beta_{f,\eps}(x,n) = \left(f(x) + \eps\,\frac{Df(x)^{-T}n}{\|Df(x)^{-T}n\|},\ \frac{Df(x)^{-T}n}{\|Df(x)^{-T}n\|}\right)
+    \end{align}
+    which will be the central object of study. For further exposition, see \cite{LRT23, KLRTTT23}. 
+
+    \paragraph{Problem Statement}
+        Smooth persistence of attractor boundaries is known to hold when the boundary map is normally hyperbolic (see the main result of \cite{KLRTTT23}). We study the simplest model in which this hypothesis fails - a planar linear contraction at the resonance $\lambda_1 = \lambda_2^2,$ perturbed by a quadratic term. 
+
+\section{Background}\label{sec:background}
+    We outline some background theory which will be used later on to study the perturbed model.  
+    \subsection{Linear Dynamics}
+        Our model extends the linear case by adding a quadratic term, so we begin by reviewing some results which will be useful for the linear case. For $f=L\in GL(d,\R)$, write $\mathcal{L}_\eps=F_{L,\eps}$. The following summarises \cite{LRT23}:
+        \begin{theorem}[\cite{LRT23}]\label{thm:LRT}
+            $\mathcal{L}_\eps$ has a fixed point in $\mathcal{K}(\R^d)$ if and only if all eigenvalues of $L$ have modulus less
+            than~$1$. In that case:
+            \begin{enumerate}[label=(\roman*)]
+                \item the fixed point $A=\lim_{k\to\infty}\mathcal{L}_\eps^k(C)$ for $C \in \mathcal{K}(\R^n)$, is unique and globally attracting, and is the
+                    unique attractor of~\eqref{eq:basedynamics}
+                \item $A$ is strictly convex, and $\partial A$ is $C^1$
+                \item $\Nb$ is globally attracting for $\beta_{L,\eps}$, and $\Nb=\{(x(n),n):n\in\Sph^{d-1}\}$ with
+                    \[ x(n)=\eps\sum_{k\ge0}L^k\Lperp^{-k}(n),\qquad \Lperp(n)=L^{-T}n/\|L^{-T}n\|\]
+                \item $\beta_{L,\eps}|_{\Nb}$ is topologically conjugate to $\Lperp$ on $\Sph^{d-1}$
+            \end{enumerate}
+        \end{theorem}
+
+    \subsection{The Boundary Map}\label{sec:bm} 
+        The boundary map~\eqref{eq:boundary-map} factorises as
+        \[\label{eq:decomp}
+            \beta_{f,\eps}(x, n) = (\phi_{\eps} \circ P \circ h_f)(x,n); 
+        \]
+        \[
+            \begin{tikzcd}[column sep=large]
+                \R^d\times\Sph^{d-1} \arrow[r, "h_f"] \arrow[rrr, bend right=18, "\beta_{f,\eps}"']
+                & \R^d\times(\R^d\setminus\{0\}) \arrow[r, "P"]
+                & \R^d\times\Sph^{d-1} \arrow[r, "\phi_\eps"]
+                & \R^d\times\Sph^{d-1}.
+            \end{tikzcd}
+        \]
+        We can understand each component as encapsulating part of the dynamics, along with a geometric interpretation as follows:  
+        \begin{itemize}
+
+            \item Dynamics: $h_f(x,n)=(f(x),Df(x)^{-T}n),$
+            \begin{itemize}
+                \item[] \emph{Normals transform by $Df^{-T}$.} A normal $n$ to a hypersurface $S$ at $x$ is characterised by what it annihilates: $\langle n,u\rangle=0$ for all $u\in T_xS$. Pushing a curve $\gamma\subset S$ with $\gamma(0)=x$, $\gamma'(0)=u$ forward gives $(f\circ\gamma)'(0)=Df(x)u\in T_{f(x)}f(S)$. So the new normal $n'$ must satisfy $\langle n',Df(x)u\rangle=\langle Df(x)^{T}n',u\rangle=0$ for all $u$, giving $n'\propto Df(x)^{-T}n$. Normals are covectors, hence transform.
+            \end{itemize}
+
+            \item Renormalisation: $P(x,n)=(x,n/\|n\|),$
+            \begin{itemize}
+                \item[] $D\pi_v=\frac{1}{\|v\|}\bigl(I-\frac{vv^T}{\|v\|^2}\bigr)=\frac{1}{\|v\|}\Pi_{v^\perp}$ for
+                $\pi(v)=v/\|v\|$. It kills the radial direction and scales the rest by $1/\|v\|$.
+            \end{itemize}
+            \newpage
+            \item Bounded noise: $\phi_\eps(x,n)=(x+\eps n,n),$
+            \begin{itemize}
+                \item[] \emph{The $\eps$-translation preserves normals.} If $\Gamma$ is a hypersurface with unit normal field $n$ and
+                $\Gamma_\eps=\{x+\eps n(x)\}$ is its outer equidistant, then differentiating $\Psi(x)=x+\eps n(x)$ along a curve gives
+                $D\Psi_x u=(I+\eps Dn_x)u$. Differentiating $\|n\|^2=1$ shows $Dn_xu\perp n(x)$, hence $T_{\Psi(x)}\Gamma_\eps=T_x\Gamma$, and
+                $n(x)$ is also the normal of $\Gamma_\eps$ at $\Psi(x)$. This justifies $\phi_\eps$.
+            \end{itemize}
+
+        \end{itemize}
+
+        \subsubsection{Linearisation of the Boundary Map}
+            The linearisation of the boundary map at a point is given by its Jacobian 
+            \[
+                J_{\beta}(x, n): T_{(x, n)}\mathcal{M} \to T_{\beta(x, n)}\mathcal{M}, \quad \mathcal{M} \triangleq \R^d \times \Sph^{d-1}.
+            \]
+            A tangent vector at $(x, n)$ is a displacement $(w, v)$; $w$ is any change in position, and $v$ is a change of the normal. As $n$ must stay on the unit sphere, $\langle v, n \rangle = 0$ is forced. So, $$T_{(x,n)}\mathcal{M} = \R^d \times n^{\perp} = \lbrace  (w, v) \in \R^d \times \R^d \given \langle v, n\rangle = 0\rbrace,$$ 
+            which has dimension $d + (d-1) = 2d-1$, where we have defined $n^{\perp} \triangleq \lbrace v \in \R^d \given \langle v, n \rangle =0 \rbrace.$ Hence 
+            \[
+                J_{\beta}(x, n): \R^d \times n^{\perp} \to \R^d \times (n^{\prime})^{\perp}. 
+            \]
+            In general, $n^{\perp} \neq (n^{\prime})^{\perp}$, but if $(x, n) \in \text{fix}(\beta_{f, \epsilon})$, then $J_{\beta}$ is an endomorphism. 
+
+    \subsection{Hyperbolicity, Invariant Manifolds, and Persistence}
+
+        \subsubsection{Fixed Points}
+            Let $X$ be a compact smooth manifold, and $T: X \to X$ be a diffeomorphism. Define the set of fixed points of  map T as $$\text{fix}(T) \triangleq \lbrace x \in X \ \vert \ Tx = x \rbrace.$$ If $T$ is at least $C^1$, then the set of hyperbolic fixed points is given by $$ \text{hypfix}(T) \triangleq \lbrace x \in \text{fix}(T) \ \vert \ \sigma(DT(x)) \cap \lbrace \vert z\vert=1\rbrace = \emptyset\rbrace \subset \text{fix}(T).$$
+
+        \subsection{Stable and Unstable Sets}
+            Let $p_0 \in \text{fix}(\beta)$ be a fixed point. We define the \emph{stable} and \emph{unstable} sets as 
+            \[
+            W^{s}(p_0) \triangleq \{ p \in \mani \given \beta^k (p) \to  p_0 \  \text{as} \ k \to \infty \} \] 
+            the stable set, and 
+            \[\quad W^{u}(p_0) \triangleq \{ p \in \mani \given \beta^{-k} (p) \to  p_0 \  \text{as} \ k \to \infty \}
+            \]
+            as the unstable set. 
+        \subsubsection{Hyperbolic Decomposition}
+            Let $p \in \text{hypfix}(T)$, then we have the $DT_{p}-$invariant splitting 
+            \begin{equation}
+                T_pX = E^{s} \oplus E^{u},
+            \end{equation}
+            where $E^s$ is contracting and $E^s$ in expanding. In this instance, the linear part determines everything locally. The centre direction is not present, which is where bifurcation and degenerate behaviour occurs. The following are consequences of this decomposition:
+            \begin{itemize}
+                \item $1 \notin \sigma(DT_p) \implies 0 \notin \sigma(I - DT_p) \triangleq \lbrace 1 - \mu \given \mu \in \sigma(DT_p) \rbrace \implies I - DT_p$ is invertible with bounded inverse. 
+
+                \item $p$ is an isolated fixed point 
+
+                \item It persists under perturbations
+
+                \item There are no local bifurcations at $p$
+
+                \item Iterates inherit hyperbolicity 
+            \end{itemize}
+
+            \begin{theorem}[Stable Manifold Theorem]\label{thm:stab}
+                Let $\beta$ be a $C^r$ diffeomorphism ($r \geq 1$) and $z_0$ a hyperbolic fixed point. Then there is a neighbourhood $U$ of $z_0$ such that
+                \[
+                    W^s_{\text{loc}}(z_0) \coloneqq \{ z : \beta^{k}(z) \in U \ \forall k \geq 0 \}, \qquad
+                    W^u_{\text{loc}}(z_0) \coloneqq \{ z : \beta^{-k}(z) \in U \ \forall k \geq 0 \}
+                \]
+                are embedded $C^r$ discs through $z_0$, with $\dim W^s_{\text{loc}} = \dim E^s$, $\dim W^u_{\text{loc}} = \dim E^u$, tangent at $z_0$ to $E^s$ and $E^u$ respectively. Orbits in $W^s_{\text{loc}}$ converge to $z_0$ forwards, and those in $W^u_{\text{loc}}$ converge to it backwards. Moreover $W^s(z_0) = \bigcup_{k \geq 0} \beta^{-k}\bigl(W^s_{\text{loc}}(z_0)\bigr)$ and $W^u(z_0) = \bigcup_{k \geq 0} \beta^{k}\bigl(W^u_{\text{loc}}(z_0)\bigr)$.
+            \end{theorem}
+            
+        \note{Develop further - and anything which is used which should be covered here - add here. Maybe better to introduce some of these objetcs, e.g. Legendrian submanifolds, when they arise rather than in isolation.}
+
+    \section{Planar Diagonal Case}
+            
+        We consider a specific form of the boundary map problem. Take $d=2$, $f=L=\diag(\lambda_1,\lambda_2)$ with $0<\lambda_1<\lambda_2<1$. Write $\mu\coloneqq\frac{\lambda_1}{\lambda_2}\in(0,1)$,  $\beta\coloneqq\beta_{L,\eps},$
+        \[
+            \beta: \R^2 \times \Sph^1 \to \R^2 \times \Sph^1 ; \quad
+            \beta(x,n)=\bigl(Lx+\eps\Lperp(n),\ \Lperp(n)\bigr)
+        \]
+        where $\Lperp(n)=\frac{L^{-1}n}{\|L^{-1}n\|}$.
+        We use coordinates $(x_1,x_2,\theta)$ on $\R^2\times\Sph^1$ with $n=(\cos\theta,\sin\theta).$ Note that in the linear case $L^{-T} = L^{-1}$.
+
+        \subsection{Determining the Fixed Points}
+            For linear $f$ the normal component of $\beta$, $\beta_2$, is independent of $x$:
+            \[
+                \beta(x,n)=\bigl(\beta_1(x,n),\beta_2(n)\bigr),\qquad \beta_1(x,n)=Lx+\eps\beta_2(n),\qquad \beta_2(n)=\Lperp(n) .
+            \]
+            So $\beta$ is a skew product - the normal-component dynamics on $\Sph^1$ are autonomous and drive the position-component dynamics. This triangular structure makes the linear case solvable. For nonlinear $f$, the positional and normal dynamics couple.  
+
+            \begin{proposition}[fixed points]\label{prop:fps}
+                $fix(\beta) = \lbrace p_{\pm}, q_{\pm} \rbrace,$ where
+                \[
+                    p_\pm=\Bigl(\bigl(\pm\tfrac{\eps}{1-\lambda_1},0\bigr),\ \pm e_1\Bigr),\qquad
+                    q_\pm=\Bigl(\bigl(0,\pm\tfrac{\eps}{1-\lambda_2}\bigr),\ \pm e_2\Bigr).
+                \]
+            \end{proposition}
+            \begin{proof}
+                Consider the fixed-point equation $\beta(x, n) = (x, n)$. We get two component-wise equations, one of which is independent of $x$:
+                \begin{align}
+                    Lx + \eps n = x, \tag{I} \\
+                    L_{\perp}(n) = n. \tag{II}
+                \end{align}
+                Equation II gives us an eigenequation $$(L^{-1} - \Vert L^{-1}n\Vert I)n = 0.$$ Let $\gamma = \Vert L^{-1}n \Vert >0$, then 
+                \begin{align}
+                    L^{-1}n = \gamma n 
+                    \iff Ln = \gamma ^{-1}n,
+                \end{align}
+                from which we find that 
+                \begin{align}
+                    \text{det}(L - \gamma^{-1}I) = 0 \iff \gamma^{-1} \in \lbrace \lambda_1, \lambda_2\rbrace.
+                \end{align}
+                Taking $\gamma^{-1} = \lambda_1,$ we find from (II) that $n = \pm e_1.$  Plugging these into (I) gives
+                $x=\eps(I-L)^{-1}n$, which is well defined since $1\notin\sigma(L)$. The four fixed points are summarised below.
+            \end{proof}
+            \begin{table}[h]
+                \centering
+                \renewcommand{\arraystretch}{1.6}
+                \begin{tabular}{c c c c}
+                    \toprule
+                    fixed point & $\gamma^{-1}=\|L^{-1}n\|^{-1}$ & $n$ & $x=\eps(I-L)^{-1}n$ \\
+                    \midrule
+                    $p_+$ & $\lambda_1$ & $e_1$  & $\big(\tfrac{\eps}{1-\lambda_1},\,0\big)$ \\
+                    $p_-$ & $\lambda_1$ & $-e_1$ & $\big(-\tfrac{\eps}{1-\lambda_1},\,0\big)$ \\
+                    $q_+$ & $\lambda_2$ & $e_2$  & $\big(0,\,\tfrac{\eps}{1-\lambda_2}\big)$ \\
+                    $q_-$ & $\lambda_2$ & $-e_2$ & $\big(0,\,-\tfrac{\eps}{1-\lambda_2}\big)$ \\
+                    \bottomrule
+                \end{tabular}
+                \caption{Fixed points of $\beta_L$ for $L=\diag(\lambda_1,\lambda_2)$: $n$ is a unit eigenvector of $L$ with eigenvalue $\gamma^{-1}$ (equation II), and $x$ is then determined by equation I.}
+                \label{tab:fixedpoints}
+            \end{table}
+
+        \subsection{Behaviour at Fixed Points}
+            We inspect the local behaviour near the fixed points. We look at the linearisation of the boundary map at these points.  
+            By the chain rule applied to \eqref{eq:decomp}, we get
+            \begin{equation}\label{eq:jacobian}
+                \begin{aligned}
+                    J_\beta(x,n)&=J_{\phi_\eps}J_PJ_{h_L}
+                    =\begin{pmatrix} I&\eps I\\0&I\end{pmatrix}\begin{pmatrix} I&0\\0&\tfrac{1}{\|v\|}\Pi_{v^\perp}\end{pmatrix}
+                    \begin{pmatrix} L&0\\0&L^{-T}\end{pmatrix}\\
+                    &=\begin{pmatrix} L&\eps\,D\Lperp\\0&D\Lperp\end{pmatrix},
+                \end{aligned}
+            \end{equation}
+            where  $ D\Lperp\coloneqq\tfrac{1}{\|v\|}\Pi_{v^\perp}L^{-T}$, $\Pi_{v^{\perp}} \triangleq (I - \frac{v v^{T}}{\Vert v \Vert ^2}),$
+            with $v=L^{-T}n$. Explicit calculation is given in \ref{app:jac}. Two consequences follow from the triangular restructure of \eqref{eq:jacobian}: 
+            \begin{lemma}\label{lem:triangular}
+                \leavevmode
+                \begin{enumerate}[label=(\roman*)]
+                    \item $\sigma(J_\beta)=\sigma(L)\cup\sigma(D\Lperp)$ 
+                    \item The subspace $V=\R^2\oplus0$ of pure position displacements is invariant, with $J_\beta(w,0)=(Lw,0)$ at
+                        \emph{every} point. The 'new directions' are independent of the 'old positions'.
+                \end{enumerate}
+            \end{lemma}
+        
+        \subsection{Spectra of the Linearisation}
+            Evaluating the fixed points at the linearisation, we find
+            \[
+                J_\beta(p_+)=\begin{pmatrix}\lambda_1&0&0\\0&\lambda_2&\eps\mu\\0&0&\mu\end{pmatrix},\qquad
+                J_\beta(q_+)=\begin{pmatrix}\lambda_1&0&-\eps\mu^{-1}\\0&\lambda_2&0\\0&0&\mu^{-1}\end{pmatrix}.
+            \]
+            Hence $\sigma(J_\beta(p_\pm))=\{\lambda_1,\lambda_2,\mu\}$ and
+            $\sigma(J_\beta(q_\pm))=\{\lambda_1,\lambda_2,\mu^{-1}\}$.
+
+            \begin{proposition}[hyperbolicity]\label{prop:hyp}
+                Every fixed point of $\beta$ is a hyperbolic fixed point, viz. $$\text{fix}(\beta) = \text{hypfix}(\beta).$$
+                More precisely, 
+                \[
+                    \sigma(J_{\beta}(p)) \cap \lbrace \vert z \vert = 1 \rbrace = \emptyset \quad \forall p \in \text{fix}(\beta).
+                \]
+            \end{proposition}
+
+            \begin{proof}
+                By \cref{lem:triangular} and the spectra above, it suffices that none of $\lambda_1,\lambda_2,\mu,\mu^{-1}$ has modulus one, which follows from $0<\lambda_1<\lambda_2<1$. See \cref{app:hyp} for the explicit calculation.
+            \end{proof}
+
+            \noindent Since every fixed point is hyperbolic, each has a stability splitting $T_p\mani=E^s\oplus E^u$. The eigenvectors spanning these subspaces are given in \cref{tab:eig}, with
+            \[
+                R=\frac{\eps\lambda_1}{\lambda_1-\lambda_2^2}\quad(\lambda_1\neq\lambda_2^2),\qquad
+                \tilde R=\frac{\eps\lambda_2}{\lambda_2-\lambda_1^2}>0.
+            \]
+            An explicit calculation of the eigenvectors is given in \cref{app:eig}.
+
+            \begin{table}[!ht]
+                \centering
+                \small
+                \begin{tabular}{@{}llll@{}}
+                    \toprule
+                    Fixed point & eigenvalue & eigenvector & belongs to\\
+                    \midrule
+                    $p_+$ & $\lambda_1$ & $(1,0,0)$ & $E^s$\\
+                          & $\lambda_2$ & $(0,1,0)$ & $E^s$\\
+                          & $\mu$       & $(0,R,1)$ & $E^s$\\
+                    \midrule
+                    $q_+$ & $\lambda_1$ & $(1,0,0)$ & $E^s$\\
+                          & $\lambda_2$ & $(0,1,0)$ & $E^s$\\
+                          & $\mu^{-1}$  & $(-\tilde R,0,1)$ & $E^u$\\
+                    \bottomrule
+                \end{tabular}
+                \caption{Eigenvalues and eigenvectors of $J_\beta$ at $p_+$ and $q_+$, in the coordinates $(x_1,x_2,\theta)$.}
+                \label{tab:eig}
+            \end{table}
+
+            \begin{corollary}[classification of fixed points]\label{cor:classification}
+                The fixed points of $\beta$ are classified as follows:
+                \begin{enumerate}[label=(\roman*)]
+                    \item $p_\pm$ are \emph{sinks}, with
+                        \[
+                            E^s = T_{p_\pm}\mani, \qquad E^u = \{0\};
+                        \]
+                    \item $q_\pm$ are \emph{saddles}, with
+                        \[
+                            E^s = \spn\{(1,0,0),\,(0,1,0)\}, \qquad E^u = \spn\{(\mp\tilde R,0,1)\}.
+                        \]
+                \end{enumerate}
+                In particular, $\beta$ has no sources.
+            \end{corollary}
+            \begin{proof}
+                By \cref{prop:hyp} each fixed point is hyperbolic, so its type is determined by how many eigenvalues of $J_\beta$ lie inside and outside the unit circle. At $p_\pm$ all of $\lambda_1,\lambda_2,\mu$ lie in $(0,1)$. At $q_\pm$, $\lambda_1,\lambda_2\in(0,1)$ while $\mu^{-1}>1$, with eigenvector $(\mp\tilde R,0,1)$ by \cref{app:eig}. A source would need all three eigenvalues outside the unit circle, which never occurs since $\lambda_1,\lambda_2\in(0,1)$ lie in $\sigma(J_\beta(p))$ for every $p\in\operatorname{fix}(\beta)$.
+            \end{proof}
+
+            
+
+            
+
+\newpage
+
+\appendix
+
+\section{Explicit calculations}\label{app:calc}
+
+    This appendix collects the explicit computations used in the main text.
+
+    \subsection{Fixed points of \texorpdfstring{$\beta$}{beta}}\label{app:fps}
+        We compute $\operatorname{fix}(\beta)$ explicitly in the coordinates $(x_1,x_2,\theta)$, completing the proof of \cref{prop:fps}.
+
+        \paragraph{Step 1: the normal equation (II).}
+        \note{Write $\Lperp(n)$ in terms of $\theta$ and solve $\Lperp(n)=n$.}
+        \begin{align*}
+            % calculation here
+        \end{align*}
+
+        \paragraph{Step 2: the position equation (I).}
+        \note{Substitute each solution $n$ from Step 1 into (I) and solve for $x$.}
+        \begin{align*}
+            % calculation here
+        \end{align*}
+
+    \subsection{Calculation title}\label{app:calc-2}
+        \note{Placeholder.}
+        \begin{align*}
+            % calculation here
+        \end{align*}
+
+    \subsection{Planar Jacobian Calculation}\label{app:jac}
+        We compute $J_\beta(p)$ for $p\in\operatorname{fix}(\beta)$ using \eqref{eq:jacobian}.
+
+        \paragraph{The fixed point $p_+$.}
+        Here
+        \[
+            J_\beta(p_+)=J_\beta\Bigl(\bigl(\tfrac{\eps}{1-\lambda_1},0\bigr),\,e_1\Bigr),
+        \]
+        so $n=e_1$ and
+        \begin{align*}
+            v&=L^{-T}e_1=\begin{pmatrix}\tfrac{1}{\lambda_1}\\0\end{pmatrix},\qquad
+            \hat v=\frac{v}{\|v\|}=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+            \hat v\hat v^T=\begin{pmatrix}1\\0\end{pmatrix}\begin{pmatrix}1&0\end{pmatrix}=\begin{pmatrix}1&0\\0&0\end{pmatrix},\\
+            \Pi_{v^\perp}&=I-\hat v\hat v^T=\begin{pmatrix}1&0\\0&1\end{pmatrix}-\begin{pmatrix}1&0\\0&0\end{pmatrix}=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+        \end{align*}
+        Since $\|v\|=\tfrac{1}{\lambda_1}$,
+        \begin{align*}
+            D\Lperp&=\frac{1}{1/\lambda_1}\begin{pmatrix}0&0\\0&1\end{pmatrix}\begin{pmatrix}\tfrac{1}{\lambda_1}&0\\0&\tfrac{1}{\lambda_2}\end{pmatrix}
+            =\lambda_1\begin{pmatrix}0&0\\0&\tfrac{1}{\lambda_2}\end{pmatrix}
+            =\frac{\lambda_1}{\lambda_2}\begin{pmatrix}0&0\\0&1\end{pmatrix}
+            =\mu\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+        \end{align*}
+        Hence, in the ambient coordinates $(x_1,x_2,n_1,n_2)$ on $\R^2\times\R^2$,
+        \[
+            J_\beta(p_+)=\begin{pmatrix}
+                \lambda_1&0&0&0\\
+                0&\lambda_2&0&\eps\mu\\
+                0&0&0&0\\
+                0&0&0&\mu
+            \end{pmatrix}.
+        \]
+        Restricting to $T_{e_1}\Sph^1=\spn\{e_2\}$, i.e.\ dropping the $n_1$ row and column, gives in the coordinates $(x_1,x_2,\theta)$
+        \[
+            J_\beta(p_+)=\begin{pmatrix}
+                \lambda_1&0&0\\
+                0&\lambda_2&\eps\mu\\
+                0&0&\mu
+            \end{pmatrix}.
+        \]
+
+        \paragraph{The fixed point $p_-$.}
+        By \eqref{eq:jacobian}, $J_\beta(x,n)$ depends only on $n$. For $n=-e_1$ we have $v=-\tfrac{1}{\lambda_1}e_1$, so $\hat v\hat v^T$, $\Pi_{v^\perp}$, $\|v\|$ and hence $D\Lperp=\mu\diag(0,1)$ are unchanged, and the $4\times4$ matrix is the same as at $p_+$. The difference appears on restricting to $T_{-e_1}\Sph^1$: with $n=(\cos\theta,\sin\theta)$ the tangent vector is $\partial_\theta n=(-\sin\theta,\cos\theta)$, which is $e_2$ at $\theta=0$ but $-e_2$ at $\theta=\pi$. Hence
+        \[
+            J_\beta(p_-)=\begin{pmatrix}
+                \lambda_1&0&0\\
+                0&\lambda_2&-\eps\mu\\
+                0&0&\mu
+            \end{pmatrix},
+        \]
+        i.e.\ only the sign of the coupling entry changes. Equivalently, $\beta$ commutes with the involution $(x,n)\mapsto(-x,-n)$, which in the coordinates $(x_1,x_2,\theta)$ is $(x,\theta)\mapsto(-x,\theta+\pi)$ with derivative $S=\diag(-1,-1,1)$, and $J_\beta(p_-)=SJ_\beta(p_+)S$.
+
+        \paragraph{The fixed point $q_+$.}
+        Here
+        \[
+            J_\beta(q_+)=J_\beta\Bigl(\bigl(0,\tfrac{\eps}{1-\lambda_2}\bigr),\,e_2\Bigr),
+        \]
+        so $n=e_2$ and
+        \begin{align*}
+            v&=L^{-T}e_2=\begin{pmatrix}0\\\tfrac{1}{\lambda_2}\end{pmatrix},\qquad
+            \hat v=\frac{v}{\|v\|}=\begin{pmatrix}0\\1\end{pmatrix},\qquad
+            \hat v\hat v^T=\begin{pmatrix}0\\1\end{pmatrix}\begin{pmatrix}0&1\end{pmatrix}=\begin{pmatrix}0&0\\0&1\end{pmatrix},\\
+            \Pi_{v^\perp}&=I-\hat v\hat v^T=\begin{pmatrix}1&0\\0&1\end{pmatrix}-\begin{pmatrix}0&0\\0&1\end{pmatrix}=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+        \end{align*}
+        Since $\|v\|=\tfrac{1}{\lambda_2}$,
+        \begin{align*}
+            D\Lperp&=\frac{1}{1/\lambda_2}\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}\tfrac{1}{\lambda_1}&0\\0&\tfrac{1}{\lambda_2}\end{pmatrix}
+            =\lambda_2\begin{pmatrix}\tfrac{1}{\lambda_1}&0\\0&0\end{pmatrix}
+            =\frac{\lambda_2}{\lambda_1}\begin{pmatrix}1&0\\0&0\end{pmatrix}
+            =\mu^{-1}\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+        \end{align*}
+        Hence, in the ambient coordinates $(x_1,x_2,n_1,n_2)$,
+        \[
+            J_\beta(q_+)=\begin{pmatrix}
+                \lambda_1&0&\eps\mu^{-1}&0\\
+                0&\lambda_2&0&0\\
+                0&0&\mu^{-1}&0\\
+                0&0&0&0
+            \end{pmatrix}.
+        \]
+        At $\theta=\tfrac{\pi}{2}$ the tangent vector is $\partial_\theta n=(-1,0)=-e_1$, so $T_{e_2}\Sph^1=\spn\{e_1\}$ and a perturbation $\delta\theta$ corresponds to $\delta n=-\delta\theta\,e_1$. Then $D\Lperp\,\delta n=\mu^{-1}\delta\theta\,(-e_1)$ and $\eps D\Lperp\,\delta n=-\eps\mu^{-1}\delta\theta\,e_1$, giving in the coordinates $(x_1,x_2,\theta)$
+        \[
+            J_\beta(q_+)=\begin{pmatrix}
+                \lambda_1&0&-\eps\mu^{-1}\\
+                0&\lambda_2&0\\
+                0&0&\mu^{-1}
+            \end{pmatrix}.
+        \]
+        By the same symmetry as above, $J_\beta(q_-)=SJ_\beta(q_+)S$, which flips the sign of the coupling entry to $+\eps\mu^{-1}$.
+
+    \subsection{Eigenvectors of the Linearisation}\label{app:eig}
+        We compute the eigenvectors of $J_\beta(p)$, $p\in\operatorname{fix}(\beta)$, listed in \cref{tab:eig}. Eigenvectors $v=(v_1,v_2,v_3)$ with eigenvalue $\eta$ are given by
+        \[
+            \bigl(J_\beta(p)-\eta I\bigr)v=0.
+        \]
+        Throughout we use $0<\lambda_1<\lambda_2<1$, so that $\mu=\tfrac{\lambda_1}{\lambda_2}\neq\lambda_1$ and $\mu^{-1}>1$.
+
+        \paragraph{The fixed point $p_+$.}
+        From \cref{app:jac},
+        \[
+            J_\beta(p_+)=\begin{pmatrix}\lambda_1&0&0\\0&\lambda_2&\eps\mu\\0&0&\mu\end{pmatrix}.
+        \]
+        This is upper triangular, so $\sigma(J_\beta(p_+))=\{\lambda_1,\lambda_2,\mu\}$.
+
+        \emph{$\eta=\lambda_1$.}
+        \[
+            \bigl(J_\beta(p_+)-\lambda_1 I\bigr)v=\begin{pmatrix}0&0&0\\0&\lambda_2-\lambda_1&\eps\mu\\0&0&\mu-\lambda_1\end{pmatrix}\begin{pmatrix}v_1\\v_2\\v_3\end{pmatrix}=0
+            \iff
+            \begin{cases}
+                (\lambda_2-\lambda_1)v_2+\eps\mu v_3=0,\\
+                (\mu-\lambda_1)v_3=0.
+            \end{cases}
+        \]
+        Since $\mu\neq\lambda_1$ and $\lambda_2\neq\lambda_1$, this gives $v_3=0$, then $v_2=0$, and $v_1$ is free. Taking $v_1=1$, $v=(1,0,0)=\partial_{x_1}$.
+
+        \emph{$\eta=\lambda_2$.}
+        \[
+            \bigl(J_\beta(p_+)-\lambda_2 I\bigr)v=\begin{pmatrix}\lambda_1-\lambda_2&0&0\\0&0&\eps\mu\\0&0&\mu-\lambda_2\end{pmatrix}\begin{pmatrix}v_1\\v_2\\v_3\end{pmatrix}=0
+            \iff
+            \begin{cases}
+                (\lambda_1-\lambda_2)v_1=0,\\
+                \eps\mu v_3=0,\\
+                (\mu-\lambda_2)v_3=0.
+            \end{cases}
+        \]
+        Hence $v_1=v_3=0$ and $v_2$ is free; taking $v_2=1$, $v=(0,1,0)=\partial_{x_2}$. (The second equation forces $v_3=0$ even when $\mu=\lambda_2$, i.e.\ $\lambda_1=\lambda_2^2$; in that case $\lambda_2$ is a double eigenvalue with a one-dimensional eigenspace.)
+
+        \emph{$\eta=\mu$.}
+        \[
+            \bigl(J_\beta(p_+)-\mu I\bigr)v=\begin{pmatrix}\lambda_1-\mu&0&0\\0&\lambda_2-\mu&\eps\mu\\0&0&0\end{pmatrix}\begin{pmatrix}v_1\\v_2\\v_3\end{pmatrix}=0
+            \iff
+            \begin{cases}
+                (\lambda_1-\mu)v_1=0,\\
+                (\lambda_2-\mu)v_2+\eps\mu v_3=0.
+            \end{cases}
+        \]
+        Since $\mu\neq\lambda_1$, $v_1=0$. Taking $v_3=1$ and assuming $\mu\neq\lambda_2$,
+        \[
+            v_2=\frac{\eps\mu}{\mu-\lambda_2}=\frac{\eps\lambda_1/\lambda_2}{(\lambda_1-\lambda_2^2)/\lambda_2}=\frac{\eps\lambda_1}{\lambda_1-\lambda_2^2}=R,
+        \]
+        so $v=(0,R,1)$.
+
+        \paragraph{The fixed point $q_+$.}
+        From \cref{app:jac},
+        \[
+            J_\beta(q_+)=\begin{pmatrix}\lambda_1&0&-\eps\mu^{-1}\\0&\lambda_2&0\\0&0&\mu^{-1}\end{pmatrix},
+        \]
+        which is upper triangular, so $\sigma(J_\beta(q_+))=\{\lambda_1,\lambda_2,\mu^{-1}\}$, three distinct values since $\mu^{-1}>1$.
+
+        \emph{$\eta=\lambda_1$.}
+        \[
+            \begin{pmatrix}0&0&-\eps\mu^{-1}\\0&\lambda_2-\lambda_1&0\\0&0&\mu^{-1}-\lambda_1\end{pmatrix}\begin{pmatrix}v_1\\v_2\\v_3\end{pmatrix}=0
+            \iff
+            \begin{cases}
+                -\eps\mu^{-1}v_3=0,\\
+                (\lambda_2-\lambda_1)v_2=0,\\
+                (\mu^{-1}-\lambda_1)v_3=0,
+            \end{cases}
+        \]
+        so $v_2=v_3=0$ and $v=(1,0,0)=\partial_{x_1}$.
+
+        \emph{$\eta=\lambda_2$.}
+        \[
+            \begin{pmatrix}\lambda_1-\lambda_2&0&-\eps\mu^{-1}\\0&0&0\\0&0&\mu^{-1}-\lambda_2\end{pmatrix}\begin{pmatrix}v_1\\v_2\\v_3\end{pmatrix}=0
+            \iff
+            \begin{cases}
+                (\lambda_1-\lambda_2)v_1-\eps\mu^{-1}v_3=0,\\
+                (\mu^{-1}-\lambda_2)v_3=0,
+            \end{cases}
+        \]
+        so $v_3=0$, then $v_1=0$, and $v=(0,1,0)=\partial_{x_2}$.
+
+        \emph{$\eta=\mu^{-1}$.}
+        \[
+            \begin{pmatrix}\lambda_1-\mu^{-1}&0&-\eps\mu^{-1}\\0&\lambda_2-\mu^{-1}&0\\0&0&0\end{pmatrix}\begin{pmatrix}v_1\\v_2\\v_3\end{pmatrix}=0
+            \iff
+            \begin{cases}
+                (\lambda_1-\mu^{-1})v_1-\eps\mu^{-1}v_3=0,\\
+                (\lambda_2-\mu^{-1})v_2=0,
+            \end{cases}
+        \]
+        so $v_2=0$. Taking $v_3=1$,
+        \[
+            v_1=\frac{\eps\mu^{-1}}{\lambda_1-\mu^{-1}}=\frac{\eps\lambda_2/\lambda_1}{(\lambda_1^2-\lambda_2)/\lambda_1}=\frac{\eps\lambda_2}{\lambda_1^2-\lambda_2}=-\tilde R,
+        \]
+        so $v=(-\tilde R,0,1)$, with $\tilde R>0$ since $\lambda_1^2<\lambda_1<\lambda_2$.
+
+        \paragraph{The fixed points $p_-$ and $q_-$.}
+        Since $J_\beta(p_-)=SJ_\beta(p_+)S$ and $J_\beta(q_-)=SJ_\beta(q_+)S$ with $S=\diag(-1,-1,1)=S^{-1}$ (\cref{app:jac}), the spectra are the same and $v$ is an eigenvector at $p_+$ (resp.\ $q_+$) if and only if $Sv$ is one at $p_-$ (resp.\ $q_-$). The eigenvectors $\partial_{x_1},\partial_{x_2}$ are unchanged up to sign, and the tangent eigenvectors become $(0,-R,1)$ at $p_-$ and $(\tilde R,0,1)$ at $q_-$.
+
+    \subsection{Hyperbolicity of the Fixed Points}\label{app:hyp}
+        We check $\sigma(J_\beta(p))\cap\{|z|=1\}=\emptyset$ for each $p\in\operatorname{fix}(\beta)$, so that $\operatorname{fix}(\beta)=\operatorname{hypfix}(\beta)$, where
+        \[
+            \operatorname{hypfix}(\beta)=\bigl\{p\in\operatorname{fix}(\beta)\given\sigma(D\beta(p))\cap\{|z|=1\}=\emptyset\bigr\}.
+        \]
+        Recall $0<\lambda_1<\lambda_2<1$ and $\mu=\tfrac{\lambda_1}{\lambda_2}$. Then
+        \begin{align*}
+            \lambda_1<\lambda_2&\implies\frac{\lambda_1}{\lambda_2}<1,\\
+            0<\lambda_1&\implies0<\frac{\lambda_1}{\lambda_2},
+        \end{align*}
+        so $\mu\in(0,1)$, and hence $\mu^{-1}\in(1,\infty)$.
+
+        \paragraph{The fixed points $p_\pm$.}
+        By \cref{app:eig}, $\sigma(J_\beta(p_\pm))=\{\lambda_1,\lambda_2,\mu\}\subset(0,1)$. Hence
+        \[
+            \sigma(J_\beta(p_\pm))\cap\{|z|=1\}=\{\lambda_1,\lambda_2,\mu\}\cap\{|z|=1\}=\emptyset,
+        \]
+        so $p_\pm\in\operatorname{hypfix}(\beta)$. All three eigenvalues lie inside the unit circle, so $E^s=T_{p_\pm}(\RS)$, $E^u=0$, and $p_\pm$ are sinks.
+
+        \paragraph{The fixed points $q_\pm$.}
+        By \cref{app:eig}, $\sigma(J_\beta(q_\pm))=\{\lambda_1,\lambda_2,\mu^{-1}\}$ with $\lambda_1,\lambda_2\in(0,1)$ and $\mu^{-1}\in(1,\infty)$. Hence
+        \[
+            \sigma(J_\beta(q_\pm))\cap\{|z|=1\}=\{\lambda_1,\lambda_2,\mu^{-1}\}\cap\{|z|=1\}=\emptyset,
+        \]
+        so $q_\pm\in\operatorname{hypfix}(\beta)$. Here $E^s=\spn\{\partial_{x_1},\partial_{x_2}\}$ and $E^u=\spn\{(\mp\tilde R,0,1)\}$, so $q_\pm$ are saddles with $\dim E^u=1$.
+
+        \paragraph{Conclusion.}
+        Since $\operatorname{fix}(\beta)=\{p_\pm,q_\pm\}$ by \cref{prop:fps}, every fixed point is hyperbolic and $\operatorname{fix}(\beta)=\operatorname{hypfix}(\beta)$.
+
+\begin{thebibliography}{99}\small
+
+        \bibitem{LRT23} J.~S.~W.~Lamb, M.~Rasmussen, W.~H.~Tey, Attractors of linear maps with bounded noise, arXiv:2310.03437, 2023.
+
+        \bibitem{KLRTTT23} K.~Kourliouros, J.~S.~W.~Lamb, M.~Rasmussen, W.~H.~Tey, K.~Timperi, D.~Turaev, Smooth persistence of attractors for set-valued dynamical systems: a boundary map approach, arXiv:2303.01895, 2023. 
+\end{thebibliography}
+
+\end{document}

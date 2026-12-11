@@ -9,7 +9,7 @@ github = "JP-ICL/ESA"
 citekeys = []
 
 [build]
-main = "writeup/esa_report.tex"
+main = "writeup/rewrite.tex"
 bib = "refs.bib"
 figures = ""
 pdf_name = "esa.pdf"
